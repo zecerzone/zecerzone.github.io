@@ -3,193 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Przemysław Sakrajda</title>
-  <meta name="description" content="Przemysław Sakrajda, St Albans, Hertfordshire. Email zecer.zone@icloud.com. WhatsApp zecer7.">
-  <style>
-    @font-face {
-      font-family: "Jannon Sans Text";
-      src: url("fonts/JannonSansText.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "Jannon Sans Text";
-      src: url("fonts/JannonSansText-Italic.woff2") format("woff2");
-      font-weight: 400;
-      font-style: italic;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "Jannon Sans Text";
-      src: url("fonts/JannonSansText-Bold.woff2") format("woff2");
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "Jannon Sans Text";
-      src: url("fonts/JannonSansText-BoldItalic.woff2") format("woff2");
-      font-weight: 700;
-      font-style: italic;
-      font-display: swap;
-    }
-
-    :root {
-      --bg: #F4F4F2;
-      --ink: #14213D;
-      --accent: #B04A23;
-      --muted: #5E6B4E;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #14213D;
-        --ink: #EDEDEA;
-        --accent: #DA7248;
-        --muted: #7C8466;
-      }
-    }
-
-    html {
-      color-scheme: light dark;
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 18px;
-      font-family: "Jannon Sans Text", system-ui;
-      font-weight: 400;
-      font-style: normal;
-      font-synthesis: none;
-      font-variant-numeric: oldstyle-nums;
-      font-variant-ligatures: common-ligatures discretionary-ligatures;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      box-sizing: border-box;
-      display: grid;
-      place-items: center;
-      padding: clamp(3.5rem, 12vh, 6.5rem) 1.5rem;
-      background: var(--bg);
-      color: var(--ink);
-      text-align: center;
-      font-family: inherit;
-      font-weight: inherit;
-      font-style: inherit;
-      font-synthesis: none;
-      line-height: 1.5;
-    }
-
-    main {
-      margin: 0;
-      max-width: 28rem;
-    }
-
-    .monogram {
-      display: block;
-      width: 3.25rem;
-      height: 3.25rem;
-      margin: 0 auto 2.75rem;
-      color: var(--accent);
-    }
-
-    .monogram text {
-      font-family: "Jannon Sans Text", system-ui;
-      font-weight: 700;
-      font-style: normal;
-      font-synthesis: none;
-    }
-
-    h1 {
-      margin: 0;
-      color: var(--ink);
-      font-size: clamp(1.45rem, 5vw, 1.75rem);
-      font-weight: 700;
-      font-style: normal;
-      letter-spacing: normal;
-      line-height: 1.25;
-      text-wrap: balance;
-    }
-
-    .place,
-    .label {
-      color: var(--muted);
-      font-weight: 400;
-      font-style: normal;
-      font-variant-caps: all-small-caps;
-      letter-spacing: 0.08em;
-    }
-
-    .place {
-      margin: 1.15rem 0 0;
-      font-size: 1rem;
-    }
-
-    hr {
-      width: 2.75rem;
-      height: 1px;
-      margin: 2.5rem auto;
-      border: 0;
-      color: var(--muted);
-      background: var(--muted);
-    }
-
-    .contact {
-      margin: 0.45rem 0 0;
-      color: var(--ink);
-      font-size: 1rem;
-      font-weight: 400;
-    }
-
-    em,
-    i,
-    cite {
-      font-style: italic;
-      font-weight: 400;
-    }
-
-    strong em,
-    em strong,
-    strong i,
-    i strong,
-    b em,
-    em b {
-      font-weight: 700;
-      font-style: italic;
-    }
-
-    a,
-    a:visited,
-    a:hover,
-    a:active {
-      color: var(--accent);
-      text-decoration-line: underline;
-      text-decoration-color: var(--accent);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.18em;
-    }
-
-    a:focus-visible {
-      outline: 1px solid var(--accent);
-      outline-offset: 0.28em;
-    }
-  </style>
+  <title>Przemek Sakrajda</title>
+  <meta name="description" content="Przemek Sakrajda, St Albans, Hertfordshire. Email zecer.zone@icloud.com. WhatsApp zecer7.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <svg class="monogram" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <circle cx="32" cy="32" r="30.5" fill="none" stroke="currentColor" stroke-width="1"></circle>
-      <text x="32" y="32" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-size="20">ZZ</text>
-    </svg>
-    <h1>Przemysław Sakrajda</h1>
-    <p class="place">St Albans, Hertfordshire</p>
-    <hr>
-    <p class="contact"><span class="label">Email:</span> <a href="mailto:zecer.zone@icloud.com">zecer.zone@icloud.com</a></p>
-    <p class="contact"><span class="label">WhatsApp:</span> zecer7</p>
-  </main>
+  <div class="column">
+    <header class="masthead">
+      <img class="logo" src="images/griffin.svg" alt="zecer.zone" width="44" height="48">
+      <nav aria-label="Sections">
+        <a href="#">work</a>
+        <a href="#">glitch</a>
+        <a href="#">notes</a>
+        <a href="#">about</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="kicker">notes · 27 november 2026</p>
+      <h1>Setting type,<br>breaking images</h1>
+      <p class="subtitle">On borrowing a name from an old trade, and what it means</p>
+      <p>Zecer is the old Polish word for a compositor – the person who stood at the case and set metal type by hand, letter by letter, line by line, then locked it all into a forme for the press. It’s a slow, exacting trade, and a good one to borrow a name from.</p>
+      <p>This site collects the things I make: typographic experiments, a small <em>glitch</em> tool that breaks images the way a damaged file really would, and notes on the books I keep returning to – lately Alan Hollinghurst’s <cite>The Swimming-Pool Library</cite> and its long, unhurried sentences.</p>
+      <blockquote>
+        <p>“Letter by letter, line by line.”</p>
+      </blockquote>
+      <p class="caption">from the notes above</p>
+    </main>
+
+    <footer>
+      <div class="contacts">
+        <p class="name">Przemek Sakrajda</p>
+        <p><span class="label">Email:</span> <a href="mailto:zecer.zone@icloud.com">zecer.zone@icloud.com</a></p>
+        <p><span class="label">WhatsApp:</span> zecer7</p>
+      </div>
+      <p class="mark">zecer.zone</p>
+    </footer>
+  </div>
 </body>
 </html>
