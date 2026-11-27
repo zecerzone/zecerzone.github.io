@@ -244,6 +244,13 @@ blockquote p {
   letter-spacing: 0.06em;
 }
 
+.toc { list-style: none; margin: 2rem 0 0; padding: 0; }
+.toc li { display: flex; align-items: baseline; margin: 0 0 0.6em; }
+.toc a { flex: 0 1 auto; white-space: nowrap; }
+.toc .leader { flex: 1 1 auto; min-width: 2em; margin: 0 0.4em; overflow: hidden; white-space: nowrap; color: var(--muted); }
+.toc .leader::before { content: ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."; }
+.toc time { flex: 0 0 auto; color: var(--muted); font-variant-numeric: oldstyle-nums; white-space: nowrap; }
+
 footer {
   display: flex;
   align-items: flex-start;
