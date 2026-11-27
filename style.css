@@ -63,7 +63,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: "Jannon Sans", system-ui;
-  font-size: 18.5px;
+  font-size: clamp(18px, 16px + 0.5vw, 20px);
   font-weight: 400;
   font-style: normal;
   font-synthesis: none;
@@ -83,13 +83,30 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem 1.75rem;
+  position: relative;
   padding-bottom: 1.15rem;
-  border-bottom: 1px solid var(--muted);
+  border-bottom: 0;
+}
+
+.masthead::after,
+footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border: 0;
+  background: linear-gradient(to right, transparent, var(--muted) 20%, var(--muted) 80%, transparent);
+  opacity: 0.5;
+}
+
+.masthead::after {
+  bottom: 0;
 }
 
 .logo {
   display: block;
-  height: 48px;
+  height: 60px;
   width: auto;
 }
 
@@ -102,30 +119,30 @@ nav {
 
 nav a {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-style: normal;
   font-weight: 400;
   font-variant-caps: all-small-caps;
   font-variant-numeric: oldstyle-nums;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-decoration: none;
 }
 
 .kicker {
   margin: 2.4rem 0 0;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 1.05rem;
   font-style: normal;
   font-weight: 400;
   font-variant-caps: all-small-caps;
   font-variant-numeric: oldstyle-nums;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 h1 {
   margin: 0.85rem 0 0;
   color: var(--ink);
-  font-size: clamp(2.05rem, 1.15rem + 3.6vw, 2.6rem);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
   font-weight: 700;
   font-style: normal;
   letter-spacing: normal;
@@ -135,7 +152,7 @@ h1 {
 .subtitle {
   margin: 0.9rem 0 0;
   color: var(--accent);
-  font-size: 1.15rem;
+  font-size: 1.3rem;
   font-style: italic;
   font-weight: 400;
   line-height: 1.45;
@@ -165,7 +182,7 @@ blockquote {
   padding: 0;
   border: 0;
   color: var(--ink);
-  font-size: 1.25rem;
+  font-size: 1.45rem;
   font-style: italic;
   font-weight: 400;
   line-height: 1.45;
@@ -178,12 +195,12 @@ blockquote p {
 .caption {
   margin: 0.7rem 0 0;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 1.05rem;
   font-style: normal;
   font-weight: 400;
   font-variant-caps: all-small-caps;
   font-variant-numeric: oldstyle-nums;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 footer {
@@ -191,9 +208,14 @@ footer {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1.25rem 2rem;
+  position: relative;
   margin-top: 3.25rem;
   padding-top: 1.2rem;
-  border-top: 1px solid var(--muted);
+  border-top: 0;
+}
+
+footer::before {
+  top: 0;
 }
 
 .contacts p {
@@ -209,22 +231,23 @@ footer {
 
 .label {
   color: var(--muted);
+  font-size: 1rem;
   font-style: normal;
   font-weight: 400;
   font-variant-caps: all-small-caps;
   font-variant-numeric: oldstyle-nums;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .mark {
   margin: 0.15rem 0 0 auto;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 1rem;
   font-style: normal;
   font-weight: 400;
   font-variant-caps: all-small-caps;
   font-variant-numeric: oldstyle-nums;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   white-space: nowrap;
 }
 
@@ -258,8 +281,8 @@ a:hover {
     padding: 4.25rem 1.5rem 5rem;
   }
 
-  h1 {
-    font-size: 2.6rem;
+  .logo {
+    height: 76px;
   }
 }
 
