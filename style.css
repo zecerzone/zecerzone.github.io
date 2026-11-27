@@ -164,9 +164,23 @@ h1 {
   line-height: 1.15;
 }
 
-h2,
+h2 {
+  margin: 2em 0 0.4em;
+  color: var(--ink);
+  font-size: 1.15em;
+  font-weight: 400;
+  font-style: normal;
+  font-variant-caps: small-caps;
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.05em;
+}
+
 h3 {
   font-weight: 400;
+}
+
+main h2 + p {
+  margin-top: 0;
 }
 
 .subtitle {
