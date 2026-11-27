@@ -251,6 +251,8 @@ blockquote p {
 .toc .leader::before { content: ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."; }
 .toc time { flex: 0 0 auto; color: var(--muted); font-variant-numeric: oldstyle-nums; white-space: nowrap; }
 
+.fin { margin: 2.5rem 0 0; text-align: center; color: var(--accent); font-family: "Apple Symbols", "Segoe UI Symbol", "DejaVu Sans", serif; font-size: 1.4em; line-height: 1; }
+
 footer {
   display: flex;
   align-items: flex-start;
