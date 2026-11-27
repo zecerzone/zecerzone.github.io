@@ -261,7 +261,7 @@ footer::before {
 }
 
 .label {
-  color: var(--ink);
+  color: var(--muted);
   font-size: 1em;
   font-style: normal;
   font-weight: 400;
