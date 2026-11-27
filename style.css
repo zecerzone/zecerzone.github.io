@@ -38,12 +38,19 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-mode="light"]) {
     --bg: #14213D;
     --ink: #DCDCD6;
     --accent: #DA7248;
     --muted: #7C8466;
   }
+}
+
+:root[data-mode="dark"] {
+  --bg: #14213D;
+  --ink: #DCDCD6;
+  --accent: #DA7248;
+  --muted: #7C8466;
 }
 
 *,
@@ -141,6 +148,53 @@ nav a {
   font-variant-numeric: oldstyle-nums;
   letter-spacing: 0.06em;
   text-decoration: none;
+}
+
+.mode-switch {
+  align-self: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted);
+  font-family: "Apple Symbols", "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+.mode-switch:hover,
+.mode-switch:focus-visible {
+  color: var(--accent);
+}
+
+.mode-switch .ms-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"]) .mode-switch .ms-dark {
+    display: none;
+  }
+
+  :root:not([data-mode="light"]) .mode-switch .ms-light {
+    display: inline;
+  }
+}
+
+:root[data-mode="dark"] .mode-switch .ms-dark {
+  display: none;
+}
+
+:root[data-mode="dark"] .mode-switch .ms-light {
+  display: inline;
+}
+
+:root[data-mode="light"] .mode-switch .ms-dark {
+  display: inline;
+}
+
+:root[data-mode="light"] .mode-switch .ms-light {
+  display: none;
 }
 
 .kicker {
