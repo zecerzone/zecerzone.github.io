@@ -256,17 +256,6 @@ footer::before {
   top: 0;
 }
 
-.contacts p {
-  margin: 0.28rem 0 0;
-}
-
-.contacts .name {
-  margin: 0 0 0.55rem;
-  color: var(--ink);
-  font-style: normal;
-  font-weight: 400;
-}
-
 .label {
   color: var(--muted);
   font-size: 1rem;
@@ -286,7 +275,14 @@ footer::before {
   font-variant-caps: all-small-caps;
   font-variant-numeric: oldstyle-nums;
   letter-spacing: 0.06em;
+  text-decoration: none;
   white-space: nowrap;
+}
+
+.mark:visited,
+.mark:hover {
+  color: var(--muted);
+  text-decoration: none;
 }
 
 a {
