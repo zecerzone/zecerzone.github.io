@@ -40,7 +40,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #14213D;
-    --ink: #EDEDEA;
+    --ink: #DCDCD6;
     --accent: #DA7248;
     --muted: #7C8466;
   }
@@ -63,17 +63,19 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: "Jannon Sans", system-ui;
-  font-size: clamp(18px, 16px + 0.5vw, 20px);
+  font-size: clamp(19px, 17px + 0.6vw, 22px);
   font-weight: 400;
   font-style: normal;
   font-synthesis: none;
-  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
   font-variant-numeric: oldstyle-nums;
   font-variant-ligatures: common-ligatures discretionary-ligatures;
 }
 
 .column {
-  max-width: 40rem;
+  max-width: 32em;
   margin: 0 auto;
   padding: 2.75rem 1.25rem 3.5rem;
 }
@@ -155,11 +157,16 @@ nav a {
 h1 {
   margin: 0.85rem 0 0;
   color: var(--ink);
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
-  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 400;
   font-style: normal;
   letter-spacing: normal;
   line-height: 1.15;
+}
+
+h2,
+h3 {
+  font-weight: 400;
 }
 
 .subtitle {
