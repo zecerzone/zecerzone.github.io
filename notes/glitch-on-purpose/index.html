@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glitch on purpose – zecer.zone</title>
+  <meta name="description" content="Why I wrote my own free glitch tool, and what it can do.">
+  <meta name="author" content="Przemek Sakrajda">
+  <link rel="canonical" href="https://zecer.zone/notes/glitch-on-purpose/">
+  <meta property="og:site_name" content="zecer.zone">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Glitch on purpose – zecer.zone">
+  <meta property="og:description" content="Why I wrote my own free glitch tool, and what it can do.">
+  <meta property="og:url" content="https://zecer.zone/notes/glitch-on-purpose/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-11-27">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("zecer-mode");
+        if (mode === "dark" || mode === "light") document.documentElement.setAttribute("data-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/js/mode.js" defer></script>
+</head>
+<body>
+  <div class="column">
+    <header class="masthead">
+      <a href="/"><span class="logo" role="img" aria-label="zecer.zone"></span></a>
+      <nav aria-label="Sections">
+        <a href="/work/">work</a>
+        <a href="/glitch/" target="_blank" rel="noopener">glitch</a>
+        <a href="/notes/">notes</a>
+        <a href="/colophon/">colophon</a>
+        <button type="button" class="mode-switch" aria-label="Dark mode"><span class="ms-dark" aria-hidden="true">☾</span><span class="ms-light" aria-hidden="true">☼</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <p class="kicker">27 november 2026</p>
+      <h1>Glitch on purpose</h1>
+      <p class="subtitle">Why I wrote my own tool for breaking images, and why you’re welcome to it.</p>
+      <p>Most of my image work happens in Affinity, where over the years I’ve built up a fairly elaborate set of presets. They take me a long way, but not all the way. Some of the effects I wanted were simply out of reach – above all anything that moves, like animated GIFs and looped videos.</p>
+      <p>There are websites that will do this for you, for a monthly fee. I didn’t fancy paying for one, so I spent an evening writing my own instead. It’s called <a href="/glitch/" target="_blank" rel="noopener">glitch</a>, it runs entirely in your browser, and it’s free for anyone to use. Nothing you load into it is uploaded anywhere.</p>
+      <h2>What it does</h2>
+      <p>You open a picture or a short video, stack up effects and adjust each one with sliders until it looks broken in exactly the right way. Then you save the result as a PNG or JPEG, or, if you’re after movement, as a looping GIF or MP4. There’s undo and redo, a randomise button for when you’re out of ideas, and presets you can save, export and share.</p>
+      <p>The effects on offer are JPEG corruption, block shuffle, slice shift, row smear, pixel sort, wave distortion, RGB split, mosaic, bit crush, duotone, colour panel, grain, scanlines and vignette, plus datamosh for video. Most of them imitate the way a damaged file really fails, rather than painting the damage on top.</p>
+      <h2>Suggestions welcome</h2>
+      <p>It does what I need, but I’m sure it could do more. If you have an idea for an effect, find a bug or just make something you like with it, I’d be glad to hear about it – my details are in the <a href="/colophon/">colophon</a>. The code is on <a href="https://github.com/zecerzone/glitch" target="_blank" rel="noopener">GitHub</a> if you want to look under the bonnet.</p>
+      <p class="fin" aria-hidden="true">❦</p>
+    </main>
+
+    <footer>
+      <a class="mark" href="/colophon/">zecer.zone</a>
+    </footer>
+  </div>
+</body>
+</html>
