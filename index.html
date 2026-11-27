@@ -6,10 +6,65 @@
   <title>Przemysław Sakrajda</title>
   <meta name="description" content="Przemysław Sakrajda, St Albans, Hertfordshire. Email zecer.zone@icloud.com. WhatsApp zecer7.">
   <style>
+    @font-face {
+      font-family: "Jannon Sans Text";
+      src: url("fonts/JannonSansText.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Jannon Sans Text";
+      src: url("fonts/JannonSansText-Italic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Jannon Sans Text";
+      src: url("fonts/JannonSansText-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Jannon Sans Text";
+      src: url("fonts/JannonSansText-BoldItalic.woff2") format("woff2");
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #F4F4F2;
+      --ink: #14213D;
+      --accent: #B04A23;
+      --muted: #5E6B4E;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14213D;
+        --ink: #EDEDEA;
+        --accent: #DA7248;
+        --muted: #7C8466;
+      }
+    }
+
     html {
-      color-scheme: light;
-      background: white;
-      color: black;
+      color-scheme: light dark;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 18px;
+      font-family: "Jannon Sans Text", system-ui;
+      font-weight: 400;
+      font-style: normal;
+      font-synthesis: none;
+      font-variant-numeric: oldstyle-nums;
+      font-variant-ligatures: common-ligatures discretionary-ligatures;
     }
 
     body {
@@ -18,16 +73,20 @@
       box-sizing: border-box;
       display: grid;
       place-items: center;
-      padding: 4.5rem 1.5rem;
-      background: white;
-      color: black;
+      padding: clamp(3.5rem, 12vh, 6.5rem) 1.5rem;
+      background: var(--bg);
+      color: var(--ink);
       text-align: center;
-      font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", Times, serif;
+      font-family: inherit;
+      font-weight: inherit;
+      font-style: inherit;
+      font-synthesis: none;
       line-height: 1.5;
     }
 
     main {
       margin: 0;
+      max-width: 28rem;
     }
 
     .monogram {
@@ -35,43 +94,87 @@
       width: 3.25rem;
       height: 3.25rem;
       margin: 0 auto 2.75rem;
+      color: var(--accent);
+    }
+
+    .monogram text {
+      font-family: "Jannon Sans Text", system-ui;
+      font-weight: 700;
+      font-style: normal;
+      font-synthesis: none;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.75rem;
-      font-weight: normal;
-      letter-spacing: 0.015em;
-      line-height: 1.3;
+      color: var(--ink);
+      font-size: clamp(1.45rem, 5vw, 1.75rem);
+      font-weight: 700;
+      font-style: normal;
+      letter-spacing: normal;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .place,
+    .label {
+      color: var(--muted);
+      font-weight: 400;
+      font-style: normal;
+      font-variant-caps: all-small-caps;
+      letter-spacing: 0.08em;
     }
 
     .place {
       margin: 1.15rem 0 0;
-      font-size: 1.05rem;
+      font-size: 1rem;
+    }
+
+    hr {
+      width: 2.75rem;
+      height: 1px;
+      margin: 2.5rem auto;
+      border: 0;
+      color: var(--muted);
+      background: var(--muted);
     }
 
     .contact {
       margin: 0.45rem 0 0;
-      font-size: 0.95rem;
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 400;
     }
 
-    .place + .contact {
-      margin-top: 2.75rem;
+    em,
+    i,
+    cite {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    strong em,
+    em strong,
+    strong i,
+    i strong,
+    b em,
+    em b {
+      font-weight: 700;
+      font-style: italic;
     }
 
     a,
     a:visited,
     a:hover,
     a:active {
-      color: black;
+      color: var(--accent);
       text-decoration-line: underline;
-      text-decoration-color: black;
+      text-decoration-color: var(--accent);
       text-decoration-thickness: 1px;
       text-underline-offset: 0.18em;
     }
 
     a:focus-visible {
-      outline: 1px solid black;
+      outline: 1px solid var(--accent);
       outline-offset: 0.28em;
     }
   </style>
@@ -79,13 +182,14 @@
 <body>
   <main>
     <svg class="monogram" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <circle cx="32" cy="32" r="30.5" fill="none" stroke="black" stroke-width="1"></circle>
-      <text x="32" y="32" text-anchor="middle" dominant-baseline="central" fill="black" font-family="Palatino, 'Palatino Linotype', Georgia, 'Times New Roman', serif" font-size="20">ZZ</text>
+      <circle cx="32" cy="32" r="30.5" fill="none" stroke="currentColor" stroke-width="1"></circle>
+      <text x="32" y="32" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-size="20">ZZ</text>
     </svg>
     <h1>Przemysław Sakrajda</h1>
     <p class="place">St Albans, Hertfordshire</p>
-    <p class="contact">Email: <a href="mailto:zecer.zone@icloud.com">zecer.zone@icloud.com</a></p>
-    <p class="contact">WhatsApp: zecer7</p>
+    <hr>
+    <p class="contact"><span class="label">Email:</span> <a href="mailto:zecer.zone@icloud.com">zecer.zone@icloud.com</a></p>
+    <p class="contact"><span class="label">WhatsApp:</span> zecer7</p>
   </main>
 </body>
 </html>
