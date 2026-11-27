@@ -271,6 +271,17 @@ a:hover {
   text-decoration-thickness: 1px;
 }
 
+main a {
+  text-decoration: none;
+}
+
+main a:hover {
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
 :focus-visible {
   outline: 1px solid var(--accent);
   outline-offset: 0.28em;
