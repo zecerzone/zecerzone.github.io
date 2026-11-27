@@ -129,7 +129,15 @@ footer::before {
 .logo {
   display: block;
   height: 60px;
-  width: auto;
+  aspect-ratio: 1702 / 1844;
+  background-color: var(--accent);
+  -webkit-mask: url("/images/griffin.svg") center / contain no-repeat;
+  mask: url("/images/griffin.svg") center / contain no-repeat;
+}
+
+.masthead > a:hover .logo,
+.masthead > a:focus-visible .logo {
+  background-color: var(--ink);
 }
 
 nav {
@@ -412,4 +420,16 @@ main a:hover {
   footer {
     flex-wrap: wrap;
   }
+}
+
+.logo,
+nav a,
+.mode-switch,
+main a,
+.mark {
+  transition: color 0.3s ease, background-color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo, nav a, .mode-switch, main a, .mark { transition: none; }
 }
