@@ -508,6 +508,7 @@ a[target="_blank"]::after {
   color: var(--muted);
   text-decoration: none;
   display: inline-block;
+  text-indent: 0;
 }
 a.no-arrow::after { content: none; }
 
@@ -630,4 +631,15 @@ p.pie {
 
 .plate.wide img {
   width: 600px;
+}
+
+.reading {
+  list-style: none;
+  padding-left: 0;
+}
+
+.reading li {
+  margin: 0 0 0.6em;
+  padding-left: 1.2em;
+  text-indent: -1.2em;
 }
