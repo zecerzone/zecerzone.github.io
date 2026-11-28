@@ -67,11 +67,13 @@
 
       <h2>How the channels are swapped</h2>
 
-      <p>Every pixel in a photo is three numbers: red, green and blue. A channel mixer builds each new channel from a recipe of the old ones. Swapping red and blue looks like this. In wood each ingredient can run from −200% to +200%, and the swap buttons simply trade columns in that recipe.</p>
+      <p>Every pixel in a photo is three numbers: red, green and blue. A channel mixer builds each new channel from a recipe of the old ones. Swapping red and blue looks like this:</p>
 
       <pre>new red   = 0 × red + 0 × green + 1 × blue
 new green = 0 × red + 1 × green + 0 × blue
 new blue  = 1 × red + 0 × green + 0 × blue</pre>
+
+      <p>In wood each ingredient can run from −200% to +200%, and the swap buttons simply trade columns in that recipe.</p>
 
       <p>For black-and-white infrared, wood’s preset builds every channel from green alone, then turns the result to monochrome with a little red and blue mixed back in (20% red, 70% green, 10% blue), so leaves turn white. Then it finds pixels where green beats both red and blue, treats them as foliage and lifts them further, and darkens anything where blue wins – that’s the near-black infrared sky. A glow is added by blurring the brightest parts and laying them back over the picture, a bit like the halo infrared film gave around highlights. A touch of grain finishes it off, and because it’s seeded, the same settings always give the same picture.</p>
 
