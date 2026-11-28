@@ -480,6 +480,19 @@ main a:hover {
   text-underline-offset: 0.18em;
 }
 
+a[target="_blank"]::after {
+  content: "\2197";
+  content: "\2197" / " (opens in a new tab)";
+  font-size: 0.7em;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 0.1em;
+  color: var(--muted);
+  text-decoration: none;
+  display: inline-block;
+}
+a.no-arrow::after { content: none; }
+
 :focus-visible {
   outline: 1px solid var(--accent);
   outline-offset: 0.28em;
