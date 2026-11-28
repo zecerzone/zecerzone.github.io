@@ -65,11 +65,28 @@ body.glitch-note .g-slice {
   text-shadow: none !important;
 }
 
-body.glitch-note h1.is-glitching,
-body.glitch-note h2.is-glitching {
+body.glitch-note h1.is-glitching:not(.is-rgb):not(.is-combo),
+body.glitch-note h2.is-glitching:not(.is-rgb):not(.is-combo) {
   text-shadow:
     -1px 0 color-mix(in srgb, var(--accent) 50%, transparent),
     1px 0 color-mix(in srgb, var(--muted) 50%, transparent);
+}
+
+body.glitch-note h1.is-glitching.is-rgb,
+body.glitch-note h2.is-glitching.is-rgb {
+  text-shadow:
+    -1.5px 0 rgba(220, 32, 32, 0.75),
+    1.5px 0 rgba(32, 64, 230, 0.75),
+    0 1px rgba(16, 170, 56, 0.5);
+}
+
+body.glitch-note h1.is-glitching.is-combo,
+body.glitch-note h2.is-glitching.is-combo {
+  text-shadow:
+    -1px 0 color-mix(in srgb, var(--accent) 50%, transparent),
+    1px 0 color-mix(in srgb, var(--muted) 50%, transparent),
+    -2px 0 rgba(220, 32, 32, 0.5),
+    2px 0 rgba(32, 64, 230, 0.5);
 }
 
 body.glitch-note .g-letter.is-sort-bodoni {
@@ -135,6 +152,44 @@ body.glitch-note .glitch-band::after {
   transform: translateX(var(--g-shift, 14px));
 }
 
+body.glitch-note .glitch-band.is-rgb::before,
+body.glitch-note .glitch-band.is-rgb::after {
+  content: none;
+}
+
+body.glitch-note .glitch-band .g-ch {
+  position: absolute;
+  left: -32px;
+  right: -32px;
+  pointer-events: none;
+  display: none;
+}
+
+body.glitch-note .glitch-band.is-rgb .g-ch {
+  display: block;
+}
+
+body.glitch-note .glitch-band .g-ch-r {
+  top: 0;
+  bottom: 0;
+  background: rgba(220, 32, 32, 0.7);
+  transform: translateX(calc(-1 * var(--g-shift, 14px)));
+}
+
+body.glitch-note .glitch-band .g-ch-g {
+  top: 15%;
+  height: 55%;
+  background: rgba(16, 170, 56, 0.7);
+  transform: translateX(var(--g-shift-g, 0px));
+}
+
+body.glitch-note .glitch-band .g-ch-b {
+  top: 35%;
+  height: 65%;
+  background: rgba(32, 64, 230, 0.7);
+  transform: translateX(var(--g-shift, 14px));
+}
+
 body.glitch-note .glitch-band.is-on {
   animation: g-band-flicker var(--g-band-ms, 160ms) steps(2, end) forwards;
 }
@@ -167,7 +222,8 @@ body.glitch-note .glitch-band.is-held {
   body.glitch-note .g-slice,
   body.glitch-note .glitch-band,
   body.glitch-note .glitch-band::before,
-  body.glitch-note .glitch-band::after {
+  body.glitch-note .glitch-band::after,
+  body.glitch-note .glitch-band .g-ch {
     animation: none !important;
     transform: none !important;
     opacity: 0 !important;

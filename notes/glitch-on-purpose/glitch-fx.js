@@ -13,7 +13,8 @@
   var sortTimer = 0;
   var hidden = false;
   var started = false;
-  var ENCORE_MS = 28000;
+  var ENCORE_MIN = 8000;
+  var ENCORE_MAX = 12000;
 
   function rand(min, max) {
     return min + Math.random() * (max - min);
@@ -114,12 +115,12 @@
     el._gTicks = [];
     resetLetters(el);
     clearSlices(el);
-    el.classList.remove("is-glitching");
+    el.classList.remove("is-glitching", "is-rgb", "is-combo");
     el._gBusy = false;
     el._gHold = false;
   }
 
-  function glitchHeading(el, hold, force) {
+  function glitchHeading(el, hold, force, opts) {
     if (!el || !el._gLetters || !el._gLetters.length) return;
     if (el._gBusy && !hold && !force) return;
     if (el._gBusy) stopGlitch(el);
@@ -130,14 +131,29 @@
     var duration = 360 + Math.floor(rand(0, 200));
     var dx1 = (Math.random() < 0.5 ? -1 : 1) * rand(0.04, 0.08);
     var dx2 = -dx1 * rand(0.8, 1.2);
+    var mode, roll;
+    opts = opts || {};
+    mode = opts.mode;
+    if (!mode) {
+      roll = Math.random();
+      mode = roll < 0.5 ? "rgb" : (roll < 0.8 ? "brand" : "combo");
+    }
 
     el._gBusy = true;
     el._gHold = !!hold;
     el._gLast = Date.now();
     el._gTicks = [];
     el.classList.add("is-glitching");
-    addSlice(el, "var(--accent)", "inset(12% 0 58% 0)", dx1, true);
-    addSlice(el, "var(--muted)", "inset(55% 0 12% 0)", dx2, true);
+    el.classList.toggle("is-rgb", mode === "rgb");
+    el.classList.toggle("is-combo", mode === "combo");
+    if (mode === "brand") {
+      addSlice(el, "var(--accent)", "inset(12% 0 58% 0)", dx1, true);
+      addSlice(el, "var(--muted)", "inset(55% 0 12% 0)", dx2, true);
+    } else {
+      addSlice(el, "rgb(220, 32, 32)", "inset(8% 0 62% 0)", dx1, true);
+      addSlice(el, "rgb(16, 170, 56)", "inset(30% 0 34% 0)", dx1 * -0.2, true);
+      addSlice(el, "rgb(32, 64, 230)", "inset(58% 0 8% 0)", dx2, true);
+    }
 
     function pose(amp) {
       var i, x, y, sign;
@@ -182,7 +198,10 @@
     band.style.top = typeof top === "number" ? top + "px" : top;
     band.style.setProperty("--g-shift", Number(shift).toFixed(1) + "px");
     band.style.setProperty("--g-band-ms", ms + "ms");
-    band.classList.remove("is-on", "is-held");
+    var rgb = opts.rgb != null ? !!opts.rgb : Math.random() < 0.55;
+    band.style.setProperty("--g-shift-g", (shift * 0.2 * (Math.random() < 0.5 ? -1 : 1)).toFixed(1) + "px");
+    band.classList.remove("is-on", "is-held", "is-rgb");
+    if (rgb) band.classList.add("is-rgb");
     void band.offsetWidth;
     if (hold) {
       band.classList.add("is-held");
@@ -198,7 +217,7 @@
   function hideBand() {
     if (!band) return;
     if (band._hide) clearTimeout(band._hide);
-    band.classList.remove("is-on", "is-held");
+    band.classList.remove("is-on", "is-held", "is-rgb");
   }
 
   function scheduleBand() {
@@ -207,7 +226,7 @@
     bandTimer = setTimeout(function () {
       if (!hidden) flashBand(false);
       scheduleBand();
-    }, Math.floor(rand(6000, 12000)));
+    }, Math.floor(rand(3000, 6000)));
   }
 
   function clearSort(el) {
@@ -245,25 +264,49 @@
     sortTimer = setTimeout(function () {
       if (!hidden && h1 && !h1._gBusy) fontSwap(h1, false);
       scheduleSort();
-    }, Math.floor(rand(10000, 18000)));
+    }, Math.floor(rand(5000, 9000)));
+  }
+
+  function clearEncore(el) {
+    if (el && el._gEncore) {
+      clearTimeout(el._gEncore);
+      el._gEncore = 0;
+    }
+  }
+
+  function scheduleEncore(el) {
+    clearEncore(el);
+    if (hidden || !el || !el._gInView) return;
+    el._gEncore = setTimeout(function () {
+      el._gEncore = 0;
+      if (hidden || !el._gInView) return;
+      if (!el._gHold) glitchHeading(el, false);
+      scheduleEncore(el);
+    }, Math.floor(rand(ENCORE_MIN, ENCORE_MAX)));
   }
 
   function onIntersect(entries) {
     var i, entry, el, due;
     for (i = 0; i < entries.length; i++) {
       entry = entries[i];
-      if (!entry.isIntersecting) continue;
       el = entry.target;
-      due = !el._gPlayed || (Date.now() - el._gLast > ENCORE_MS);
-      if (!due || el._gHold) continue;
-      el._gPlayed = true;
-      (function (target) {
-        var id = setTimeout(function () {
-          if (!hidden) glitchHeading(target, false);
-        }, 40);
-        if (!target._gTicks) target._gTicks = [];
-        target._gTicks.push(id);
-      })(el);
+      el._gInView = entry.isIntersecting;
+      if (!entry.isIntersecting) {
+        clearEncore(el);
+        continue;
+      }
+      due = !el._gPlayed || (Date.now() - el._gLast > ENCORE_MIN);
+      if (due && !el._gHold) {
+        el._gPlayed = true;
+        (function (target) {
+          var id = setTimeout(function () {
+            if (!hidden && target._gInView) glitchHeading(target, false);
+          }, 40);
+          if (!target._gTicks) target._gTicks = [];
+          target._gTicks.push(id);
+        })(el);
+      }
+      scheduleEncore(el);
     }
   }
 
@@ -280,15 +323,25 @@
     var h2 = headings[1];
     if (!flag) return;
     if (flag === "heading" || flag === "all") {
-      if (h1) glitchHeading(h1, true);
-      if (h2) glitchHeading(h2, true);
+      if (h1) glitchHeading(h1, true, true);
+      if (h2) glitchHeading(h2, true, true);
+    }
+    if (flag === "rgb") {
+      if (h1) glitchHeading(h1, true, true, { mode: "rgb" });
     }
     if (flag === "band" || flag === "all") {
       if (band) {
         band.style.top = "42vh";
         band.style.height = "11px";
       }
-      flashBand(true);
+      flashBand(true, flag === "all" ? { rgb: true } : {});
+    }
+    if (flag === "band-rgb") {
+      if (band) {
+        band.style.top = "42vh";
+        band.style.height = "11px";
+      }
+      flashBand(true, { rgb: true });
     }
     if (flag === "sort") {
       if (h1) fontSwap(h1, true, "fraktur");
@@ -315,6 +368,12 @@
     band = document.createElement("div");
     band.className = "glitch-band";
     band.setAttribute("aria-hidden", "true");
+    ["r", "g", "b"].forEach(function (ch) {
+      var elCh = document.createElement("span");
+      elCh.className = "g-ch g-ch-" + ch;
+      elCh.setAttribute("aria-hidden", "true");
+      band.appendChild(elCh);
+    });
     body.insertBefore(band, body.firstChild);
 
     io = new IntersectionObserver(onIntersect, {
@@ -332,6 +391,7 @@
         hideBand();
         for (i = 0; i < headings.length; i++) {
           el = headings[i];
+          clearEncore(el);
           if (el._gHold) continue;
           stopGlitch(el);
           clearSort(el);
@@ -339,6 +399,9 @@
       } else {
         scheduleBand();
         scheduleSort();
+        for (i = 0; i < headings.length; i++) {
+          if (headings[i]._gInView) scheduleEncore(headings[i]);
+        }
       }
     });
 
@@ -352,7 +415,7 @@
   }
 
   window.__glitchFx = {
-    glitch: function (sel, hold) {
+    glitch: function (sel, hold, opts) {
       var el;
       if (sel === "h1" || sel === "h2") {
         el = document.querySelector("main " + sel);
@@ -363,7 +426,7 @@
       } else {
         el = headings[0];
       }
-      glitchHeading(el, !!hold, true);
+      glitchHeading(el, !!hold, true, opts || {});
       return el;
     },
     band: function (hold, opts) {
