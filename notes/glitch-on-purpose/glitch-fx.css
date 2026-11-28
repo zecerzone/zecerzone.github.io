@@ -207,6 +207,55 @@ body.glitch-note .glitch-band.is-held {
   100% { opacity: 0; }
 }
 
+
+body.glitch-note .g-body-rgb {
+  text-shadow:
+    -1px 0 rgba(220, 32, 32, 0.7),
+    1px 0 rgba(32, 64, 230, 0.7),
+    0 1px rgba(16, 170, 56, 0.45);
+}
+
+body.glitch-note .g-logo-stage {
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+
+body.glitch-note .g-logo-slice {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-color: var(--accent);
+  -webkit-mask: url("/images/griffin.svg") center / contain no-repeat;
+  mask: url("/images/griffin.svg") center / contain no-repeat;
+}
+
+body.glitch-note .masthead > a:hover .g-logo-slice,
+body.glitch-note .masthead > a:focus-visible .g-logo-slice {
+  background-color: var(--ink);
+}
+
+body.glitch-note .g-logo-stage.is-sliced .logo {
+  visibility: hidden;
+}
+
+body.glitch-note .g-letter.is-neon {
+  will-change: opacity;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"]) body.glitch-note .g-letter.is-neon {
+    text-shadow: 0 0 0.35em color-mix(in srgb, var(--accent) 80%, transparent);
+  }
+}
+
+:root[data-mode="dark"] body.glitch-note .g-letter.is-neon {
+  text-shadow: 0 0 0.35em color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   body.glitch-note h1.is-glitching,
   body.glitch-note h2.is-glitching {
@@ -219,13 +268,27 @@ body.glitch-note .glitch-band.is-held {
     font-family: inherit !important;
   }
 
+  body.glitch-note .g-letter.is-neon {
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+
+  body.glitch-note .g-body-rgb {
+    text-shadow: none !important;
+  }
+
   body.glitch-note .g-slice,
   body.glitch-note .glitch-band,
   body.glitch-note .glitch-band::before,
   body.glitch-note .glitch-band::after,
-  body.glitch-note .glitch-band .g-ch {
+  body.glitch-note .glitch-band .g-ch,
+  body.glitch-note .g-logo-slice {
     animation: none !important;
     transform: none !important;
     opacity: 0 !important;
+  }
+
+  body.glitch-note .g-logo-stage.is-sliced .logo {
+    visibility: visible !important;
   }
 }
