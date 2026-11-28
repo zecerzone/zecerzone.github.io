@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools – zecer.zone</title>
+  <meta name="description" content="Free browser tools by Przemek Sakrajda: glitch for glitch effects on photos and videos, and wood for faux infrared photos.">
+  <meta name="author" content="Przemek Sakrajda">
+  <link rel="canonical" href="https://zecer.zone/tools/">
+  <meta property="og:site_name" content="zecer.zone">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tools – zecer.zone">
+  <meta property="og:description" content="Free browser tools by Przemek Sakrajda: glitch for glitch effects on photos and videos, and wood for faux infrared photos.">
+  <meta property="og:url" content="https://zecer.zone/tools/">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("zecer-mode");
+        if (mode === "dark" || mode === "light") document.documentElement.setAttribute("data-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/js/mode.js" defer></script>
+</head>
+<body>
+  <div class="column">
+    <header class="masthead">
+      <a href="/"><span class="logo" role="img" aria-label="zecer.zone"></span></a>
+      <nav aria-label="Sections">
+        <a href="/work/">work</a>
+        <a href="/notes/">notes</a>
+        <a href="/tools/">tools</a>
+        <a href="/colophon/">colophon</a>
+        <button type="button" class="mode-switch" aria-label="Dark mode"><span class="ms-dark" aria-hidden="true">☾</span><span class="ms-light" aria-hidden="true">☼</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Tools</h1>
+      <p class="subtitle">Small things I’ve built for myself and left out for anyone to use. They’re free, there’s no sign-up, and your files never leave your browser.</p>
+      <ul class="tools">
+        <li>
+          <img src="/images/tools/glitch.svg" alt="" width="48" height="48">
+          <div>
+            <h2>glitch</h2>
+            <p>Glitch effects on photos and videos. It breaks a picture the way a damaged file really would, then saves a still, a GIF or an MP4.</p>
+            <p class="tool-links"><a href="/glitch/" target="_blank" rel="noopener">Open</a> · <a href="/notes/glitch-on-purpose/">Note</a> · <a href="https://github.com/zecerzone/glitch" target="_blank" rel="noopener">GitHub</a></p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/tools/wood.svg" alt="" width="48" height="48">
+          <div>
+            <h2>wood</h2>
+            <p>Faux infrared photos. Ordinary colour pictures come out with white foliage, false colour and a little glow.</p>
+            <p class="tool-links"><a href="/wood/" target="_blank" rel="noopener">Open</a> · <a href="https://github.com/zecerzone/wood" target="_blank" rel="noopener">GitHub</a></p>
+          </div>
+        </li>
+      </ul>
+      <p class="note">Both work best in Safari, which handles the HEIC photos they open.</p>
+      <p class="fin" aria-hidden="true">❦</p>
+    </main>
+
+    <footer>
+      <a class="mark" href="/colophon/">zecer.zone</a>
+    </footer>
+  </div>
+</body>
+</html>

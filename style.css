@@ -313,6 +313,57 @@ blockquote p {
 .toc .leader::before { content: ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."; }
 .toc time { flex: 0 0 auto; color: var(--muted); font-variant-numeric: oldstyle-nums; white-space: nowrap; }
 
+.tools {
+  list-style: none;
+  margin: 1.85rem 0 0;
+  padding: 0;
+}
+
+.tools li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+.tools li:first-child {
+  border-top: 0;
+}
+
+.tools img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.tools h2 {
+  margin: 0 0 0.25rem;
+  font-variant-caps: normal;
+}
+
+.tool-links {
+  margin-top: 0.45rem;
+  font-size: 0.9em;
+}
+
+.tool-links a {
+  color: var(--accent);
+}
+
+p.note {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+@media (max-width: 480px) {
+  .tools img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
 .fin { margin: 2.5rem 0 0; text-align: center; color: var(--accent); font-family: "Apple Symbols", "Segoe UI Symbol", "DejaVu Sans", serif; font-size: 1.4em; line-height: 1; }
 
 footer {
