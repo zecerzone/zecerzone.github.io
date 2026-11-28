@@ -620,3 +620,10 @@ p.pie {
   line-height: 1.5;
   color: var(--muted);
 }
+
+.portrait,
+.plate img {
+  box-sizing: border-box;
+  border: 1px solid var(--muted);
+  border: 1px solid color-mix(in srgb, var(--muted) 40%, transparent);
+}
