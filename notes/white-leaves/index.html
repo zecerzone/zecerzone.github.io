@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>White leaves – zecer.zone</title>
+  <meta name="description" content="How Robert W. Wood’s 1910 infrared photographs led to wood, a free browser tool for faux infrared photos – with how the channel swaps work.">
+  <meta name="author" content="Przemek Sakrajda">
+  <link rel="canonical" href="https://zecer.zone/notes/white-leaves/">
+  <meta property="og:site_name" content="zecer.zone">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="White leaves – zecer.zone">
+  <meta property="og:description" content="How Robert W. Wood’s 1910 infrared photographs led to wood, a free browser tool for faux infrared photos – with how the channel swaps work.">
+  <meta property="og:url" content="https://zecer.zone/notes/white-leaves/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-11-28">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("zecer-mode");
+        if (mode === "dark" || mode === "light") document.documentElement.setAttribute("data-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/js/mode.js" defer></script>
+</head>
+<body>
+  <div class="column">
+    <header class="masthead">
+      <a href="/"><span class="logo" role="img" aria-label="zecer.zone"></span></a>
+      <nav aria-label="Sections">
+        <a href="/work/">work</a>
+        <a href="/notes/">notes</a>
+        <a href="/tools/">tools</a>
+        <a href="/colophon/">colophon</a>
+        <button type="button" class="mode-switch" aria-label="Dark mode"><span class="ms-dark" aria-hidden="true">☾</span><span class="ms-light" aria-hidden="true">☼</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <p class="kicker">28 november 2026</p>
+      <h1>White leaves</h1>
+      <p class="subtitle">How a physicist’s holiday snaps from 1910 became a little browser tool called wood.</p>
+      <p>Some photographs look as if summer has been snowed on. Trees glow white, grass turns to frost, and the sky goes almost black. That isn’t a filter someone dreamt up for social media – it’s what the world looks like in near-infrared, the light just beyond red that our eyes can’t see.</p>
+
+      <h2>A physicist on holiday</h2>
+
+      <p>The first infrared landscapes were taken by Robert Williams Wood, professor of experimental physics at Johns Hopkins University. He published them in February 1910 in <cite>The Century Magazine</cite>, then in October that year in the Royal Photographic Society’s <cite>Photographic Journal</cite>, under the lovely title “Photography by invisible rays”. His plates needed very long exposures, so he mostly photographed things that kept still: trees, fields and his own summer house.</p>
+
+      <p>The white leaves he captured are now called the Wood effect, though the name didn’t appear in print until 1938. The cause isn’t magic, and not chlorophyll either. Chlorophyll is transparent to near-infrared, so the light passes into the leaf and bounces around inside its spongy cells, much as light does in snow, before coming back out. Healthy leaves reflect a lot of it, while dead or ailing ones reflect less. Skies go dark for the opposite reason: the scattering that makes the sky blue barely touches infrared.</p>
+
+      <h2>Film, then sensors</h2>
+
+      <p>For most of the 20th century infrared was a film thing. Black-and-white infrared film gave those snowy landscapes, and colour infrared film – first made during the Second World War to spot camouflage, since painted nets don’t reflect infrared like real leaves do – shifted everything along by one: infrared came out red, red came out green and green came out blue. That’s where the famous crimson trees come from.</p>
+
+      <p>Digital cameras can see infrared too, but they have a filter over the sensor to block it. Remove the filter, put a deep red one on the lens, and you get a strange, warm-tinted picture. Photographers then swap the red and blue channels to get the classic false-colour look: blue sky, pale gold leaves.</p>
+
+      <h2>Faking it</h2>
+
+      <p>An ordinary photo has no infrared in it, so anything that makes one look infrared is an educated guess. The guess works because the things that reflect infrared most – leaves and grass – are mostly the things that are green. So if you take the green channel and push it into brightness, you’re most of the way there. I learned the method from James Ritson’s Affinity Photo tutorials, which split and remix the channels by hand. I wanted it in one place, quicker, and free, so I built wood.</p>
+
+      <h2>How the channels are swapped</h2>
+
+      <p>Every pixel in a photo is three numbers: red, green and blue. A channel mixer builds each new channel from a recipe of the old ones. Swapping red and blue looks like this. In wood each ingredient can run from −200% to +200%, and the swap buttons simply trade columns in that recipe.</p>
+
+      <pre>new red   = 0 × red + 0 × green + 1 × blue
+new green = 0 × red + 1 × green + 0 × blue
+new blue  = 1 × red + 0 × green + 0 × blue</pre>
+
+      <p>For black-and-white infrared, wood’s preset builds every channel from green alone, then turns the result to monochrome with a little red and blue mixed back in (20% red, 70% green, 10% blue), so leaves turn white. Then it finds pixels where green beats both red and blue, treats them as foliage and lifts them further, and darkens anything where blue wins – that’s the near-black infrared sky. A glow is added by blurring the brightest parts and laying them back over the picture, a bit like the halo infrared film gave around highlights. A touch of grain finishes it off, and because it’s seeded, the same settings always give the same picture.</p>
+
+      <h2>What it does</h2>
+
+      <ul>
+        <li>Opens JPEG, PNG, WebP and, in Safari, HEIC photos</li>
+        <li>A full channel mixer, with one-tap red–blue, red–green and green–blue swaps</li>
+        <li>Foliage and sky controls, monochrome, glow, tone and grain</li>
+        <li>Presets for black-and-white infrared, gold false colour and red foliage, plus your own saved as files</li>
+        <li>Exports PNG or JPEG at the highest resolution your browser allows – very large photos, especially on iPhone, may be scaled down a little</li>
+      </ul>
+
+      <p>It runs entirely in your browser, so your photos never leave your device. Like glitch, it works best in Safari, because Safari opens HEIC files directly.</p>
+
+      <h2>Suggestions welcome</h2>
+
+      <p>It’s free and always will be. If there’s a look you’d like it to do, let me know. The code is on <a href="https://github.com/zecerzone/wood" target="_blank" rel="noopener">GitHub</a>, and the tool itself is at <a href="https://zecer.zone/wood/" target="_blank" rel="noopener">zecer.zone/wood</a>.</p>
+
+      <p class="fin" aria-hidden="true">❦</p>
+    </main>
+
+    <footer>
+      <a class="mark" href="/colophon/">zecer.zone</a>
+    </footer>
+  </div>
+</body>
+</html>
