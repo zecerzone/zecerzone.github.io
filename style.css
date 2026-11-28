@@ -518,8 +518,10 @@ main a,
   position: sticky;
   top: 0;
   height: 100vh;
+  box-sizing: border-box;
+  padding-top: 1.2rem;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
 }
 
