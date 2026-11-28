@@ -627,3 +627,7 @@ p.pie {
   border: 1px solid var(--muted);
   border: 1px solid color-mix(in srgb, var(--muted) 40%, transparent);
 }
+
+.plate.wide img {
+  width: 600px;
+}
