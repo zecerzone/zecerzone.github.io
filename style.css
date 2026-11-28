@@ -525,8 +525,6 @@ main a,
 
 p.pie {
   margin: 0;
-  max-width: 32ch;
-  font-size: 1.6em;
 }
 
 .pie .w {
