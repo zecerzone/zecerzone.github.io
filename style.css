@@ -643,3 +643,20 @@ p.pie {
   padding-left: 1.2em;
   text-indent: -1.2em;
 }
+
+/* Fallen 404 sorts on the error page */
+.sorts {
+  display: block;
+  width: 168px;
+  max-width: 100%;
+  height: auto;
+  margin: 1.75rem 0 0 auto;
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+@media (max-width: 28rem) {
+  .sorts {
+    width: 110px;
+  }
+}
