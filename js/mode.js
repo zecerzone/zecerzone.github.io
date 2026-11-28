@@ -22,3 +22,15 @@
     label(next);
   });
 })();
+
+// Fleuron link: smooth scroll to the top in every browser (Safari ignores the CSS version for fragment jumps).
+(function () {
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest('.fin a[href="#start"]');
+    if (!link) return;
+    e.preventDefault();
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+  });
+})();
