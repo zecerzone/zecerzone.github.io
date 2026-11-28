@@ -455,9 +455,15 @@ address {
   white-space: nowrap;
 }
 
-.mark:visited,
-.mark:hover {
+.mark:visited {
   color: var(--muted);
+  text-decoration: none;
+}
+
+.mark:hover,
+.mark:focus-visible,
+.mark:visited:hover {
+  color: var(--accent);
   text-decoration: none;
 }
 
