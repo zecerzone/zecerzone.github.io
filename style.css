@@ -509,6 +509,44 @@ main a,
   transition: color 0.3s ease, background-color 0.3s ease, text-decoration-color 0.3s ease;
 }
 
+.pie-stage {
+  height: 300vh;
+}
+
+.pie-stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+p.pie {
+  margin: 0;
+  max-width: 32ch;
+  font-size: 1.6em;
+}
+
+.pie .w {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.pie .l {
+  display: inline-block;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .logo, nav a, .mode-switch, main a, .mark { transition: none; }
+
+  .pie-stage {
+    height: auto;
+  }
+
+  .pie-stick {
+    position: static;
+    height: auto;
+    display: block;
+  }
 }

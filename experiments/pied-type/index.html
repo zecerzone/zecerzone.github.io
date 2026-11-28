@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pied type – zecer.zone</title>
+  <meta name="description" content="A typographic toy: scroll to scatter a paragraph like a dropped tray of metal type, and scroll back to set it again.">
+  <meta name="author" content="Przemek Sakrajda">
+  <link rel="canonical" href="https://zecer.zone/experiments/pied-type/">
+  <meta property="og:site_name" content="zecer.zone">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Pied type – zecer.zone">
+  <meta property="og:description" content="A typographic toy: scroll to scatter a paragraph like a dropped tray of metal type, and scroll back to set it again.">
+  <meta property="og:url" content="https://zecer.zone/experiments/pied-type/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-11-28">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("zecer-mode");
+        if (mode === "dark" || mode === "light") document.documentElement.setAttribute("data-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/js/mode.js" defer></script>
+  <script src="/experiments/pied-type/pied.js" defer></script>
+</head>
+<body>
+  <div class="column">
+    <header class="masthead">
+      <a href="/"><span class="logo" role="img" aria-label="zecer.zone"></span></a>
+      <nav aria-label="Sections">
+        <a href="/work/">work</a>
+        <a href="/notes/">notes</a>
+        <a href="/tools/">tools</a>
+        <a href="/colophon/">colophon</a>
+        <button type="button" class="mode-switch" aria-label="Dark mode"><span class="ms-dark" aria-hidden="true">☾</span><span class="ms-light" aria-hidden="true">☼</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Pied type</h1>
+      <p class="subtitle">Scroll down to drop the tray. Scroll back up to set it again.</p>
+      <div class="pie-stage">
+        <div class="pie-stick">
+          <p class="pie" aria-label="When a compositor dropped a forme or a tray of set type, the letters scattered across the floor in a jumble the trade called pie. Every piece then had to be picked up, read backwards and put back in its own compartment of the case – a job no apprentice ever volunteered for.">When a compositor dropped a forme or a tray of set type, the letters scattered across the floor in a jumble the trade called pie. Every piece then had to be picked up, read backwards and put back in its own compartment of the case – a job no apprentice ever volunteered for.</p>
+        </div>
+      </div>
+      <p>Pie, or pi, is one of the oldest words in the printing trade, and to pie type is still to make a mess of it.</p>
+      <p class="fin" aria-hidden="true">❦</p>
+    </main>
+
+    <footer>
+      <a class="mark" href="/colophon/">zecer.zone</a>
+    </footer>
+  </div>
+</body>
+</html>
