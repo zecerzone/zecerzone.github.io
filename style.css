@@ -128,7 +128,7 @@ footer::before {
 
 .logo {
   display: block;
-  height: 60px;
+  height: 68px;
   aspect-ratio: 1702 / 1844;
   background-color: var(--accent);
   -webkit-mask: url("/images/griffin.svg") center / contain no-repeat;
@@ -529,7 +529,7 @@ a.no-arrow::after { content: none; }
   }
 
   .logo {
-    height: 76px;
+    height: 88px;
   }
 }
 
