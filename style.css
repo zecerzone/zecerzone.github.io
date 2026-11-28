@@ -251,7 +251,7 @@ main h2 + p {
 
 .subtitle {
   margin: 0.9rem 0 0;
-  color: var(--accent);
+  color: var(--ink);
   font-size: 1.3rem;
   font-style: italic;
   font-weight: 400;
