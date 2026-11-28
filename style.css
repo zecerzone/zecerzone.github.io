@@ -511,6 +511,7 @@ main a,
 
 .pie-stage {
   height: 300vh;
+  overflow-x: clip;
 }
 
 .pie-stick {
