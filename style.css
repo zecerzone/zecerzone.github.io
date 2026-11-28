@@ -598,3 +598,25 @@ p.pie {
     margin: 0.5rem auto 1.25rem;
   }
 }
+
+.plate {
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.plate img {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 11px;
+}
+
+.plate figcaption {
+  max-width: 28rem;
+  margin: 0.75rem auto 0;
+  font-size: 0.85em;
+  line-height: 1.5;
+  color: var(--muted);
+}
