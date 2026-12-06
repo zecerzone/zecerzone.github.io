@@ -277,6 +277,8 @@ h1 + .subtitle {
 main pre {
   margin: 1.2rem 0 0;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-style: normal;
+  font-synthesis: none;
   font-size: 0.85em;
   border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
   padding: 0.8rem 1rem;
@@ -665,4 +667,18 @@ p.pie {
   .sorts {
     width: 110px;
   }
+}
+
+/* Mono is never slanted, even inside italic text */
+pre,
+code,
+kbd,
+samp,
+pre *,
+code *,
+kbd *,
+samp * {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-style: normal !important;
+  font-synthesis: none;
 }
