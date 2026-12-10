@@ -97,8 +97,7 @@ body {
   border-bottom: 0;
 }
 
-.masthead::after,
-footer::before {
+nav::after {
   content: "";
   position: absolute;
   left: 0;
@@ -109,8 +108,8 @@ footer::before {
   opacity: 0.5;
 }
 
-.masthead::after {
-  bottom: 0;
+nav::after {
+  bottom: -0.45rem;
 }
 
 .masthead > a {
@@ -141,6 +140,7 @@ footer::before {
 }
 
 nav {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -421,10 +421,6 @@ footer {
   margin-top: 3.25rem;
   padding-top: 1.2rem;
   border-top: 0;
-}
-
-footer::before {
-  top: 0;
 }
 
 .label {
