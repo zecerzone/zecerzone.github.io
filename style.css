@@ -97,21 +97,6 @@ body {
   border-bottom: 0;
 }
 
-nav::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  border: 0;
-  background: linear-gradient(to right, transparent, var(--muted) 20%, var(--muted) 80%, transparent);
-  opacity: 0.5;
-}
-
-nav::after {
-  bottom: -0.45rem;
-}
-
 .masthead > a {
   display: block;
   line-height: 0;
@@ -140,7 +125,6 @@ nav::after {
 }
 
 nav {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
