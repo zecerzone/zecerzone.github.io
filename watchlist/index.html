@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Films to watch</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/favicon/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon/favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png?v=2">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("zecer-mode");
+        if (mode === "dark" || mode === "light") document.documentElement.setAttribute("data-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    @font-face {
+      font-family: "Jannon Sans";
+      src: url("/fonts/JannonSansText.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Jannon Sans";
+      src: url("/fonts/JannonSansText-Italic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Jannon Sans";
+      src: url("/fonts/JannonSansText-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Jannon Sans";
+      src: url("/fonts/JannonSansText-BoldItalic.woff2") format("woff2");
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #F4F4F2;
+      --ink: #14213D;
+      --accent: #B04A23;
+      --muted: #5E6B4E;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-mode="light"]) {
+        --bg: #14213D;
+        --ink: #DCDCD6;
+        --accent: #DA7248;
+        --muted: #7C8466;
+      }
+    }
+
+    :root[data-mode="dark"] {
+      --bg: #14213D;
+      --ink: #DCDCD6;
+      --accent: #DA7248;
+      --muted: #7C8466;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      color-scheme: light dark;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Jannon Sans", system-ui;
+      font-size: clamp(19px, 17px + 0.6vw, 22px);
+      font-weight: 400;
+      font-style: normal;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+      font-variant-numeric: oldstyle-nums;
+      font-variant-ligatures: common-ligatures discretionary-ligatures;
+    }
+
+    .column {
+      max-width: 32em;
+      margin: 0 auto;
+      padding: 2.75rem 1.25rem 3.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: normal;
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 2em 0 0.4em;
+      color: var(--ink);
+      font-size: 1.15em;
+      font-weight: 400;
+      font-style: normal;
+      font-variant-caps: small-caps;
+      font-variant-numeric: oldstyle-nums;
+      letter-spacing: 0.05em;
+    }
+
+    .films {
+      list-style: none;
+      margin: 0.6rem 0 0;
+      padding: 0;
+    }
+
+    .films li {
+      padding: 1.4rem 0;
+      border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+    }
+
+    .films li:first-child {
+      border-top: 0;
+      padding-top: 0.6rem;
+    }
+
+    .films h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1em;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    .films h3 a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .films h3 a:hover,
+    .films h3 a:focus-visible {
+      color: var(--accent);
+      text-decoration-line: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    .meta {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+      font-size: 0.85em;
+      line-height: 1.45;
+    }
+
+    .films p.syn {
+      margin: 0.55rem 0 0;
+    }
+
+    .where {
+      margin: 0.45rem 0 0;
+      font-size: 0.9em;
+    }
+
+    .where .label {
+      color: var(--muted);
+      font-variant-caps: small-caps;
+      letter-spacing: 0.04em;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-line: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:visited {
+      color: var(--accent);
+    }
+
+    a[target="_blank"]::after {
+      content: "\2197";
+      content: "\2197" / " (opens in a new tab)";
+      font-size: 0.7em;
+      vertical-align: super;
+      line-height: 0;
+      margin-left: 0.1em;
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-block;
+      text-indent: 0;
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 0.28em;
+    }
+
+    @media (min-width: 48rem) {
+      .column {
+        padding: 4.25rem 1.5rem 5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="column">
+    <main>
+      <h1>Films to watch</h1>
+
+      <h2>European</h2>
+      <ol class="films">
+        <li>
+          <h3><a href="https://www.screendaily.com/reviews/flesh-and-fuel-review-a-french-trucker-finds-love-on-the-road-in-sensitive-mature-debut/5221482.article" target="_blank" rel="noopener noreferrer nofollow">Flesh and Fuel</a> <span lang="fr">(Du fioul dans les artères)</span></h3>
+          <p class="meta">2026 · Pierre Le Gall · France / Poland</p>
+          <p class="syn">Étienne, a French lorry driver, crosses paths with Bartosz, a Polish trucker, somewhere on the long roads of Europe, in Pierre Le Gall’s sensitive, mature debut.</p>
+          <p class="where"><span class="label">Where to watch in the UK:</span> not yet – BFI Distribution plans a cinema release in spring 2027, date to be announced.</p>
+        </li>
+        <li>
+          <h3><a href="https://www.justwatch.com/uk/movie/on-the-sea" target="_blank" rel="noopener noreferrer nofollow">On the Sea</a></h3>
+          <p class="meta">2025 · Helen Walsh · UK</p>
+          <p class="syn">A married mussel fisherman on the north Wales coast finds his settled life unsettled by a drifting deckhand. Fairly explicit.</p>
+          <p class="where"><span class="label">Where to watch in the UK:</span> rent from £4.49 on Amazon or Apple, not on Prime; on BFI Player subscription from 25 January 2027.</p>
+        </li>
+        <li>
+          <h3><a href="https://peccadillo.film/pages/films/boys-on-film-25-silver-bullet" target="_blank" rel="noopener noreferrer nofollow">Boys On Film 25: Silver Bullet</a></h3>
+          <p class="meta">2026 · various directors · UK / international</p>
+          <p class="syn">Peccadillo’s latest collection of eight gay short films, about 137 minutes in all, with strong sex and nudity.</p>
+          <p class="where"><span class="label">Where to watch in the UK:</span> BFI Player, rent for £4.50 from 14 December 2026.</p>
+        </li>
+        <li>
+          <h3><a href="https://www.flickermagazine.art/post/coward-lukas-dhont-new-trailer-uk-release" target="_blank" rel="noopener noreferrer nofollow">Coward</a> <span lang="fr">(Les Braves)</span></h3>
+          <p class="meta">2026 · Lukas Dhont · Belgium / France</p>
+          <p class="syn">Two Belgian soldiers fall in love behind the front in the First World War, in Lukas Dhont’s latest; the two leads shared best actor at Cannes. Some sex.</p>
+          <p class="where"><span class="label">Where to watch in the UK:</span> in cinemas from 1 January 2027 (MUBI); no streaming yet.</p>
+        </li>
+        <li>
+          <h3><a href="https://mckellen.com/wp3/index.php/frank-and-percy/" target="_blank" rel="noopener noreferrer nofollow">Frank and Percy</a></h3>
+          <p class="meta">2026 · Sean Mathias · UK</p>
+          <p class="syn">Ian McKellen and Roger Allam play two older men who keep meeting while walking their dogs on Hampstead Heath, and find late love. Gentle, with no sex.</p>
+          <p class="where"><span class="label">Where to watch in the UK:</span> in cinemas in spring 2027.</p>
+        </li>
+        <li>
+          <h3><a href="https://deadline.com/2026/07/chatlines-queer-movie-uk-distribution-peccadillo-pictures-1236972080/" target="_blank" rel="noopener noreferrer nofollow">Chatlines</a></h3>
+          <p class="meta">2026 · Lloyd Eyre-Morgan and Neil Ely · UK</p>
+          <p class="syn">A science-fiction story in which two terminally ill gay men meet on a chat app, one of them convinced it is still 2005.</p>
+          <p class="where"><span class="label">Where to watch in the UK:</span> Peccadillo cinema release in 2027, date to be announced.</p>
+        </li>
+        <li>
+          <h3><a href="https://variety.com/2026/film/news/jim-queen-review-1236757279/" target="_blank" rel="noopener noreferrer nofollow">Jim Queen</a></h3>
+          <p class="meta">2026 · Marco Nguyen and Nicolas Athané · France / Belgium</p>
+          <p class="syn">An 18-rated adult animated comedy about a virus that turns gay men straight.</p>
+          <p class="where"><span class="label">Where to watch in the UK:</span> no UK release yet – out in France since June 2026, festivals only here.</p>
+        </li>
+      </ol>
+
+      <h2>Further afield</h2>
+      <ol class="films">
+        <li>
+          <h3><a href="https://peccadillo.film/pages/films/on-the-road" target="_blank" rel="noopener noreferrer nofollow">On the Road</a> <span lang="es">(En el camino)</span></h3>
+          <p class="meta">2025 · David Pablos · Mexico</p>
+          <p class="syn">A young drifter who sleeps with lorry drivers joins an older trucker on a journey across Mexico. Explicit and rated 18.</p>
+          <p class="where"><span class="label">Where to watch in the UK:</span> Peccadillo says UK cinemas soon, date to be announced.</p>
+        </li>
+        <li>
+          <h3><a href="https://www.mpmpremium.com/catalogue/the-riverbank" target="_blank" rel="noopener noreferrer nofollow">The Riverbank</a> <span lang="pt">(A Margem do Rio)</span></h3>
+          <p class="meta">2026 · Matheus Farias and Enock Carvalho · Brazil / Germany</p>
+          <p class="syn">An erotic thriller about a church cleaner who cruises the mangroves of Recife at night and falls for a fisherman.</p>
+          <p class="where"><span class="label">Where to watch in the UK:</span> no UK release yet – opens in Brazilian cinemas on 7 January 2027.</p>
+        </li>
+        <li>
+          <h3><a href="https://peccadillo.film/pages/films/blue-film" target="_blank" rel="noopener noreferrer nofollow">Blue Film</a></h3>
+          <p class="meta">2025 · Elliot Tuttle · USA</p>
+          <p class="syn">A camboy’s private session with an older client who knows his past turns dark. It has sex scenes and deals heavily with child abuse.</p>
+          <p class="where"><span class="label">Where to watch in the UK:</span> rent from £4.50 on BFI Player, £4.99 on Amazon or Sky, £5.49 on Apple; not on Prime.</p>
+        </li>
+        <li>
+          <h3><a href="https://thepeoplesmovies.com/watch-uk-trailer-for-jordan-firstmans-club-kid/" target="_blank" rel="noopener noreferrer nofollow">Club Kid</a></h3>
+          <p class="meta">2026 · Jordan Firstman · USA</p>
+          <p class="syn">A comedy in which a New York gay club promoter’s chaotic life is upended when he discovers he has a ten-year-old son. Some nudity.</p>
+          <p class="where"><span class="label">Where to watch in the UK:</span> in cinemas from 8 January 2027 (A24).</p>
+        </li>
+      </ol>
+    </main>
+  </div>
+</body>
+</html>
