@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Petrol in St Albans – zecer.zone</title>
+  <meta name="description" content="Today’s E10 and E5 petrol prices at St Albans filling stations, cheapest first, from the government’s Fuel Finder data.">
+  <meta name="author" content="Przemek Sakrajda">
+  <link rel="canonical" href="https://zecer.zone/tools/petrol/">
+  <meta property="og:site_name" content="zecer.zone">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Petrol in St Albans – zecer.zone">
+  <meta property="og:description" content="Today’s E10 and E5 petrol prices at St Albans filling stations, cheapest first.">
+  <meta property="og:url" content="https://zecer.zone/tools/petrol/">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon/favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png?v=2">
+  <link rel="alternate" type="application/rss+xml" title="zecer.zone" href="/feed.xml">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("zecer-mode");
+        if (mode === "dark" || mode === "light") document.documentElement.setAttribute("data-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=20261210b">
+  <script src="/js/mode.js" defer></script>
+  <style>
+    .fuel-when { color: var(--muted); }
+    .fuel-when button {
+      font: inherit; color: var(--accent); background: none; border: 0; padding: 0;
+      cursor: pointer;
+    }
+    .fuel-when button:hover { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+    .fuel {
+      width: 100%; margin: 2rem 0 0; border-collapse: collapse;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .fuel th {
+      padding: 0 0 0.5rem; text-align: left; vertical-align: bottom; font-weight: 400;
+      color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--ink);
+    }
+    .fuel th.num, .fuel td.num { text-align: right; padding-left: 0.9rem; white-space: nowrap; }
+    .fuel th button {
+      font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0;
+      padding: 0; cursor: pointer;
+    }
+    .fuel th button:hover, .fuel th[aria-sort] button { color: var(--accent); }
+    .fuel th[aria-sort="ascending"] button::after { content: " ↓"; }
+    .fuel td {
+      padding: 0.75rem 0; vertical-align: top;
+      border-bottom: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+    }
+    .fuel .stn { display: block; line-height: 1.3; }
+    .fuel .addr { display: block; color: var(--muted); font-size: 0.8em; line-height: 1.4; font-variant-numeric: oldstyle-nums; }
+    .fuel .pc { white-space: nowrap; }
+    .fuel .maps { display: block; font-size: 0.8em; font-variant-caps: all-small-caps; letter-spacing: 0.06em; }
+    .fuel .maps .sep { color: var(--muted); }
+    .fuel .p { display: block; line-height: 1.3; }
+    .fuel .best .p { color: var(--accent); }
+    .fuel .set { display: block; color: var(--muted); font-size: 0.7em; font-variant-numeric: oldstyle-nums; }
+    .fuel .none { color: var(--muted); }
+    .fuel-msg { color: var(--muted); }
+    p.credit { color: var(--muted); font-size: 0.8em; }
+  </style>
+</head>
+<body id="start">
+  <div class="column">
+    <header class="masthead">
+      <a href="/"><span class="logo" role="img" aria-label="zecer.zone"></span></a>
+      <nav aria-label="Sections">
+        <a href="/notes/">notes</a>
+        <a href="/typos/">typos</a>
+        <a href="/tools/">tools</a>
+        <a href="/colophon/">colophon</a>
+        <button type="button" class="mode-switch" aria-label="Dark mode"><span class="ms-dark" aria-hidden="true">☾</span><span class="ms-light" aria-hidden="true">☼</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Petrol in St Albans</h1>
+      <p class="subtitle">Unleaded and super unleaded at the town’s filling stations, cheapest first.</p>
+      <p class="fuel-when" id="fuel-when" aria-live="polite">Loading prices…</p>
+
+      <table class="fuel" id="fuel" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Station</th>
+            <th scope="col" class="num" data-key="e10" aria-sort="ascending"><button type="button">E10</button></th>
+            <th scope="col" class="num" data-key="e5"><button type="button">E5</button></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <p class="note">E10 is ordinary unleaded, E5 is super unleaded. The cheapest price in each column is in colour. The small date under a price is when the station last changed it.</p>
+      <p class="credit">Prices from Fuel Finder, Department for Energy Security and Net Zero, checked every half hour. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+      <p class="fin"><a href="#start" aria-label="To the start" title="To the start"><span class="fleuron" aria-hidden="true"></span></a></p>
+    </main>
+
+    <footer>
+      <a class="mark feed" href="/feed.xml" type="application/rss+xml">RSS feed</a>
+      <a class="mark" href="/">zecer.zone</a>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    var table = document.getElementById("fuel");
+    var tbody = table.querySelector("tbody");
+    var when = document.getElementById("fuel-when");
+    var stations = [];
+    var sortKey = "e10";
+    var TZ = "Europe/London";
+
+    function curly(t) { return String(t).replace(/'/g, "\u2019"); }
+    function pence(v) { return (Math.round(v * 1000) / 10).toFixed(1) + "p"; }
+
+    function dayKey(d) {
+      return new Intl.DateTimeFormat("en-GB", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+    }
+    function clock(d) {
+      return new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }).format(d);
+    }
+    function shortDate(d) {
+      return new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "numeric", month: "short" }).format(d);
+    }
+    function friendly(iso) {
+      var d = new Date(iso), now = new Date();
+      var y = new Date(now.getTime() - 864e5);
+      if (dayKey(d) === dayKey(now)) return "today at " + clock(d);
+      if (dayKey(d) === dayKey(y)) return "yesterday at " + clock(d);
+      return shortDate(d) + " at " + clock(d);
+    }
+    function setLabel(iso) {
+      if (!iso) return "";
+      var d = new Date(iso), now = new Date();
+      return dayKey(d) === dayKey(now) ? "today " + clock(d) : shortDate(d);
+    }
+
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    function link(href, text) {
+      var a = document.createElement("a");
+      a.href = href; a.textContent = text;
+      return a;
+    }
+
+    function priceCell(s, key, best) {
+      var td = el("td", "num");
+      var v = s[key];
+      if (v == null) { td.appendChild(el("span", "p none", "–")); return td; }
+      if (v === best) td.classList.add("best");
+      td.appendChild(el("span", "p", pence(v)));
+      var set = setLabel(s[key + "_updated"]);
+      if (set) td.appendChild(el("span", "set", set));
+      return td;
+    }
+
+    function render() {
+      var rows = stations.slice().sort(function (a, b) {
+        var x = a[sortKey], y = b[sortKey];
+        if (x == null && y == null) return 0;
+        if (x == null) return 1;
+        if (y == null) return -1;
+        return x - y;
+      });
+      var best = {};
+      ["e10", "e5"].forEach(function (k) {
+        var vals = stations.map(function (s) { return s[k]; }).filter(function (v) { return v != null; });
+        best[k] = vals.length ? Math.min.apply(null, vals) : null;
+      });
+      tbody.textContent = "";
+      rows.forEach(function (s) {
+        var tr = document.createElement("tr");
+        var td = document.createElement("td");
+        td.appendChild(el("span", "stn", curly(s.name)));
+        var addr = el("span", "addr", curly(String(s.address).replace(/,\s*St Albans$/, "")) + ", ");
+        addr.appendChild(el("span", "pc", s.postcode));
+        td.appendChild(addr);
+        var ll = s.lat + "," + s.lon;
+        var maps = el("span", "maps");
+        maps.appendChild(link("https://maps.apple.com/?daddr=" + ll + "&q=" + encodeURIComponent(curly(s.name)), "apple"));
+        maps.appendChild(el("span", "sep", " · "));
+        maps.appendChild(link("https://www.google.com/maps/dir/?api=1&destination=" + ll, "google"));
+        td.appendChild(maps);
+        tr.appendChild(td);
+        tr.appendChild(priceCell(s, "e10", best.e10));
+        tr.appendChild(priceCell(s, "e5", best.e5));
+        tbody.appendChild(tr);
+      });
+      table.querySelectorAll("th[data-key]").forEach(function (th) {
+        if (th.getAttribute("data-key") === sortKey) th.setAttribute("aria-sort", "ascending");
+        else th.removeAttribute("aria-sort");
+      });
+      table.hidden = false;
+    }
+
+    function showWhen(iso) {
+      when.textContent = "Prices as of " + friendly(iso) + ". ";
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = "Check again";
+      b.addEventListener("click", load);
+      when.appendChild(b);
+    }
+
+    function load() {
+      fetch("fuel.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          stations = data.stations || [];
+          render();
+          showWhen(data.updated);
+        })
+        .catch(function () {
+          when.textContent = "The prices didn’t load. Try again in a minute.";
+        });
+    }
+
+    table.querySelectorAll("th[data-key] button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sortKey = btn.parentNode.getAttribute("data-key");
+        render();
+      });
+    });
+
+    load();
+  })();
+  </script>
+</body>
+</html>

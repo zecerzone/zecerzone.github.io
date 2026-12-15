@@ -1,0 +1,77 @@
+{
+  "_comment": "St Albans stations shown on zecer.zone/tools/petrol/. node_id is the Fuel Finder station ID; if it is blank or no longer found, fetch_fuel.py looks the station up by postcode. Edit names/brand/address here; they are copied into fuel.json.",
+  "stations": [
+    {
+      "name": "Morrisons, St Albans",
+      "brand": "Morrisons",
+      "address": "Hatfield Road, St Albans",
+      "postcode": "AL1 4LW",
+      "lat": 51.751688,
+      "lon": -0.313178,
+      "node_id": "ba947ac18de11f736f32b1c502d06e59a8ba3a3db0ded46a6e4fadfb0cbcf786"
+    },
+    {
+      "name": "Sainsbury's, Marshalswick",
+      "brand": "Sainsbury's",
+      "address": "185 Marshalswick Lane, St Albans",
+      "postcode": "AL1 4UZ",
+      "lat": 51.76316,
+      "lon": -0.30739,
+      "node_id": "474de67385e66a07d9b40ab6e46bb182744dff0503444c3585709002094c9757"
+    },
+    {
+      "name": "Esso, London Road",
+      "brand": "Esso",
+      "address": "Asda Express, London Road, St Albans",
+      "postcode": "AL1 1LP",
+      "lat": 51.748,
+      "lon": -0.332,
+      "node_id": "5cff835e4ffc72bde2f6fc3c90aae877d8652403f0ad52b6c4893dc3615bb8ad"
+    },
+    {
+      "name": "BP, Verulam Road",
+      "brand": "BP",
+      "address": "Verulam Road, St Albans",
+      "postcode": "AL3 4DP",
+      "lat": 51.75627,
+      "lon": -0.34857,
+      "node_id": "ab1890fec886f220e8dcfb65f99ad20643dbe98b3912a0f81eea263002ded97d"
+    },
+    {
+      "name": "Sainsbury's, Everard Close",
+      "brand": "Sainsbury's",
+      "address": "Everard Close, St Albans",
+      "postcode": "AL1 2QU",
+      "lat": 51.74379,
+      "lon": -0.3422,
+      "node_id": "7480371cf02b1e4538b210abc51497ade7efba0fc67f7b6ef14099a0b2c3fc9e"
+    },
+    {
+      "name": "Esso, Beech Road",
+      "brand": "Esso",
+      "address": "2 Beech Road, St Albans",
+      "postcode": "AL3 5AS",
+      "lat": 51.76691,
+      "lon": -0.322947,
+      "node_id": "d23e814fade848f6c06aaffc61a8b27e1b0b3982a8a878be98047c0f35526659"
+    },
+    {
+      "name": "Texaco, Harpenden Road",
+      "brand": "Texaco",
+      "address": "150 Harpenden Road, St Albans",
+      "postcode": "AL3 6BZ",
+      "lat": 51.7737055,
+      "lon": -0.3356951,
+      "node_id": "d7917d59f703f3a4960c1728085d4dd01dd208decaf1f01dffb828fb2492168e"
+    },
+    {
+      "name": "BP, Watling Street",
+      "brand": "BP",
+      "address": "113 Watling Street, St Albans",
+      "postcode": "AL2 2NN",
+      "lat": 51.73061,
+      "lon": -0.34246,
+      "node_id": "6387043a9801555cdf0508563fec532e1fca072c03f2998918a76ff84bf767da"
+    }
+  ]
+}

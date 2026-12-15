@@ -1,0 +1,102 @@
+/* Off duty: thumbnail of the painting, and the full-size view over the page */
+
+.painting img {
+  width: 340px;
+}
+
+.painting-open {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  cursor: zoom-in;
+}
+
+.credit {
+  color: var(--muted);
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+
+.painting-big {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: #F4F4F2;
+  overflow: hidden;
+  cursor: zoom-out;
+}
+
+.painting-big[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.painting-big::backdrop {
+  background: rgba(8, 13, 26, 0.96);
+}
+
+.painting-big img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 4px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+}
+
+.painting-shut {
+  position: fixed;
+  top: 0.6rem;
+  right: 0.8rem;
+  padding: 0.3rem 0.6rem;
+  border: 0;
+  background: none;
+  color: #F4F4F2;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.painting-shut:hover,
+.painting-shut:focus-visible {
+  opacity: 1;
+}
+
+.painting-shut:focus-visible {
+  outline-color: #F4F4F2;
+}
+
+html.painting-locked,
+html.painting-locked body {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .painting-big[open] img {
+    animation: painting-in 0.22s ease-out;
+  }
+
+  .painting-big[open]::backdrop {
+    animation: painting-fade 0.22s ease-out;
+  }
+}
+
+@keyframes painting-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes painting-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

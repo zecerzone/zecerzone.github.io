@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools – zecer.zone</title>
+  <meta name="description" content="Free browser tools by Przemek Sakrajda: glitch for glitch effects on photos and videos, wood for faux infrared photos, and petrol for St Albans fuel prices.">
+  <meta name="author" content="Przemek Sakrajda">
+  <link rel="canonical" href="https://zecer.zone/tools/">
+  <meta property="og:site_name" content="zecer.zone">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tools – zecer.zone">
+  <meta property="og:description" content="Free browser tools by Przemek Sakrajda: glitch for glitch effects on photos and videos, wood for faux infrared photos, and petrol for St Albans fuel prices.">
+  <meta property="og:url" content="https://zecer.zone/tools/">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon/favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png?v=2">
+  <link rel="alternate" type="application/rss+xml" title="zecer.zone" href="/feed.xml">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("zecer-mode");
+        if (mode === "dark" || mode === "light") document.documentElement.setAttribute("data-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=20261210b">
+  <script src="/js/mode.js" defer></script>
+</head>
+<body id="start">
+  <div class="column">
+    <header class="masthead">
+      <a href="/"><span class="logo" role="img" aria-label="zecer.zone"></span></a>
+      <nav aria-label="Sections">
+        <a href="/notes/">notes</a>
+        <a href="/typos/">typos</a>
+        <a href="/tools/">tools</a>
+        <a href="/colophon/">colophon</a>
+        <button type="button" class="mode-switch" aria-label="Dark mode"><span class="ms-dark" aria-hidden="true">☾</span><span class="ms-light" aria-hidden="true">☼</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Tools</h1>
+      <p class="subtitle">Small things I’ve built for myself and left out for anyone to use. They’re free, there’s no sign-up, and your files never leave your browser.</p>
+      <ul class="tools">
+        <li>
+          <img src="/images/tools/glitch.svg" alt="" width="48" height="48">
+          <div>
+            <h2><a class="no-arrow" href="/glitch/" target="_blank" rel="noopener">glitch</a></h2>
+            <p>Glitch effects for photos and videos – datamosh, pixel sorting, RGB split and a dozen more – exported as PNG, JPEG, GIF or MP4.</p>
+            <p class="tool-links"><a class="no-arrow" href="/glitch/" target="_blank" rel="noopener">Open glitch ↗</a> · <a href="/notes/glitch-on-purpose/">About it</a></p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/tools/wood.svg" alt="" width="48" height="48">
+          <div>
+            <h2><a class="no-arrow" href="/wood/" target="_blank" rel="noopener">wood</a></h2>
+            <p>Faux infrared for photos – white foliage, false colour and a soft glow – at the highest resolution your browser allows.</p>
+            <p class="tool-links"><a class="no-arrow" href="/wood/" target="_blank" rel="noopener">Open wood ↗</a> · <a href="/notes/white-leaves/">About it</a></p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/tools/petrol.svg" alt="" width="48" height="48">
+          <div>
+            <h2><a class="no-arrow" href="/tools/petrol/">petrol</a></h2>
+            <p>Today’s E10 and E5 prices at the St Albans filling stations, cheapest first, from the government’s own data and checked every half hour.</p>
+            <p class="tool-links"><a class="no-arrow" href="/tools/petrol/">Open petrol</a> · <a href="/notes/petrol-prices/">About it</a></p>
+          </div>
+        </li>
+      </ul>
+      <p class="note">glitch and wood work best in Safari, which handles the HEIC photos they open.</p>
+      <p class="fin"><a href="#start" aria-label="To the start" title="To the start"><span class="fleuron" aria-hidden="true"></span></a></p>
+    </main>
+
+    <footer>
+      <a class="mark feed" href="/feed.xml" type="application/rss+xml">RSS feed</a>
+      <a class="mark" href="/">zecer.zone</a>
+    </footer>
+  </div>
+</body>
+</html>

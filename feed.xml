@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>zecer.zone</title>
+    <link>https://zecer.zone/</link>
+    <description>Setting type, breaking images – the notes and work of Przemek Sakrajda.</description>
+    <language>en-gb</language>
+    <lastBuildDate>Tue, 15 Dec 2026 22:59:33 +0000</lastBuildDate>
+    <atom:link href="https://zecer.zone/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Petrol prices</title>
+      <link>https://zecer.zone/notes/petrol-prices/</link>
+      <guid isPermaLink="true">https://zecer.zone/notes/petrol-prices/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A small page that shows what petrol costs at eight forecourts around St Albans, cheapest first.</description>
+      <content:encoded><![CDATA[
+<p class="subtitle"><a href="https://zecer.zone/tools/petrol/">A small page</a> that shows what petrol costs at eight forecourts around St Albans, cheapest first.</p>
+<p>I built it mostly to learn something new: how to get a static site to fetch fresh data by itself, without a server. It was also a good excuse to make a tool I’d actually use. UK petrol stations now have to report every price change to the government’s Fuel Finder service, and anyone can ask it for the figures. So the data was there, waiting.</p>
+<h2>How it works</h2>
+<p>The figures come from Fuel Finder, run by the Department for Energy Security and Net Zero, which publishes every forecourt’s prices through an open API at <a href="https://www.fuel-finder.service.gov.uk/" target="_blank" rel="noopener">fuel-finder.service.gov.uk</a>. You register for a client ID and secret, swap them for a short-lived access token (a standard OAuth client-credentials request), then page through the national list of stations and their latest prices. There’s no way to ask for just your street, so the script pulls the lot in batches, a few at a time with retries for timeouts, and keeps the eight it cares about.</p>
+<p>zecer.zone is a static site on GitHub Pages: plain HTML, CSS and a bit of JavaScript, no server, no database. A static page can’t hold the API keys, since anyone could read them in the source, so the fetching happens elsewhere. A GitHub Actions workflow runs at 7 and 37 minutes past every hour. It runs a small Python script with the keys from GitHub’s encrypted secrets, gets the prices and writes them to <code>fuel.json</code> in the repository. If anything has changed, it commits the file and Pages republishes the site. If nothing has, it leaves the history alone. If Fuel Finder is down or returns rubbish, the script gives up without touching the file, so the last good prices stay up rather than an error.</p>
+<p>The page itself just loads <code>fuel.json</code>. You get E10 and E5 for each station, cheapest in each column picked out, sortable by either, plus when each price last changed and links to Apple Maps and Google Maps for directions. It’s built for a phone, because that’s where you’ll be looking at it, probably in a lay-by.</p>
+<p>It only covers St Albans because that’s where I drive. The code is on <a href="https://github.com/zecerzone/zecerzone.github.io" target="_blank" rel="noopener">GitHub</a> if you’d like to point it at your own corner of the country.</p>
+<p>Prices come from the Fuel Finder service and are used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>.</p>
+
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Off duty</title>
+      <link>https://zecer.zone/notes/off-duty/</link>
+      <guid isPermaLink="true">https://zecer.zone/notes/off-duty/</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Loose thoughts on Henry Scott Tuke’s Sleeping sailor (1905), a sailor fast asleep in the sun on the mizzen boom.</description>
+      <content:encoded><![CDATA[
+<p>I don’t really know why this one gets me. A sailor asleep on the mizzen boom, arms folded, one leg hanging down over the ropes. Hot day, blue sea, nobody about.</p>
+<figure class="plate painting">
+  <a class="painting-open" href="https://zecer.zone/images/tuke-sleeping-sailor.jpg">
+    <img src="https://zecer.zone/images/tuke-sleeping-sailor-thumb.jpg" width="600" height="911" alt="Henry Scott Tuke, Sleeping sailor, 1905: a sailor in white trousers asleep on the mizzen boom of a ship, arms folded, one leg dangling, with blue sea behind" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Henry Scott Tuke, Sleeping sailor, 1905</figcaption>
+</figure>
+<p>Sailors are supposed to be the tough ones, up the rigging in any weather. This one’s just gone, out like a light in the sun. Feels like I’ve walked in on him and should tiptoe back out.</p>
+<p>Tuke painted it in Falmouth in the summer of 1905, on an old barque called the Mazatlan that was moored in the harbour waiting to be sold. He used her as a floating studio. His diary for 16 May: “Another brilliant day. Harry on the mizzen boom.” So that’s Harry Cleave up there, having a kip.</p>
+<p>It’s not a big picture, oil on paper, about the size of a sheet of A3. You can tell it was done quickly, out on the boat with Harry actually up there, not in a studio afterwards. Up close it’s all loose, fast brushstrokes. The ropes are just single swipes of paint, and the white trousers and sails aren’t really white at all but streaked with blue, green and a bit of lilac, which is what sunlight does to white things. Tuke had picked that up in Paris, from the French painters who took their easels outdoors.</p>
+<p>Tuke sold it for £15. At Bonhams in 2011 it went for £36,000. I’d buy the original if I had that lying about. I don’t, so I printed my own, and now Harry sleeps on my wall instead.</p>
+<p class="credit">Henry Scott Tuke, Sleeping sailor, 1905. Oil on paper, 45.7 × 30.5 cm. Private collection. Image: <a href="https://www.bonhams.com/auction/18783/lot/150/henry-scott-tuke-ra-rws-british-1858-1929-sleeping-sailor-unframed/" target="_blank" rel="noopener">Bonhams</a>.</p>
+
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Five off the shelf</title>
+      <link>https://zecer.zone/notes/five-off-the-shelf/</link>
+      <guid isPermaLink="true">https://zecer.zone/notes/five-off-the-shelf/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>My favourite gay-themed novels, one book of poems and two non-fiction books worth arguing with.</description>
+      <content:encoded><![CDATA[
+<p class="subtitle">My favourite gay-themed novels, plus one book of poems that wouldn’t stay off the list.</p>
+
+<p>Not my favourite books full stop – plenty of others would fight for that title – but my favourite gay-themed ones. No spoilers. Mostly fiction, with two non-fiction books at the end: one that reads like a novel, and one that very much doesn’t.</p>
+
+<h2>The Charioteer – Mary Renault (1953)</h2>
+<p>Laurie Odell, invalided home after Dunkirk, convalesces in a country hospital and finds himself pulled between an idealistic young orderly and a man from his schooldays. Renault took her title from Plato’s <i>Phaedrus</i>, where the soul is a charioteer driving two very different horses – which tells you most of what you need to know.</p>
+
+<h2>The Swimming-Pool Library – Alan Hollinghurst (1988)</h2>
+<p>London, summer 1983. Will Beckwith is young, rich, idle and permanently cruising, until a chance encounter with an elderly peer hands him a set of diaries and a past he never bothered to imagine. Gorgeous, funny, frank prose, and a portrait of a world just before it changed for ever.</p>
+
+<h2>Lie With Me – Philippe Besson (2017; translated by Molly Ringwald, 2019)</h2>
+<p>A successful novelist remembers his first love: a boy called Thomas, in a small town in provincial France, in 1984. Short, spare and quietly devastating – the kind of book you finish in one sitting and think about for a week.</p>
+
+<h2>Swimming in the Dark – Tomasz Jedrowski (2020)</h2>
+<p>Poland, 1980. Ludwik, a university student, meets Janusz at a summer work camp, and an idyll by a lake runs straight into the realities of life under Communism. A debut that gets the light, the heat and the fear of that summer exactly right.</p>
+
+<h2>physical – Andrew McMillan (2015)</h2>
+<p>The odd one out: poems, not a novel. Bodies, gyms, sex, fathers and sons, and northern masculinity, written with tenderness and no fig leaves. It was the first poetry collection to win the <i>Guardian</i> First Book Award.</p>
+
+<h2>Two from the non-fiction shelf</h2>
+<p><i>Inversion: Gay Life After the Homosexual</i>, edited by Amir Naaman and Pierre d’Alancaisez (Verdurin, 2025). Eleven essays asking what gay men have gained and lost on the long road from “invert” to “homosexual” to “gay” and beyond. Historical, polemical and unapologetically argumentative – fresh, bold and genuinely important.</p>
+<p><i>Bosie</i> – Douglas Murray (2000). A life of Lord Alfred Douglas, Wilde’s golden boy, who outlived him by 45 years, sued almost everyone and ended up in prison for libelling Churchill. Murray wrote most of it in his gap year before Oxford, and it reads like a novel.</p>
+
+<p>More to follow as I work through the pile.</p>
+
+]]></content:encoded>
+    </item>
+    <item>
+      <title>White leaves</title>
+      <link>https://zecer.zone/notes/white-leaves/</link>
+      <guid isPermaLink="true">https://zecer.zone/notes/white-leaves/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>How Robert W. Wood’s 1910 infrared photographs led to wood, a free browser tool for faux infrared photos – with how the channel swaps work.</description>
+      <content:encoded><![CDATA[
+<p class="subtitle">How a physicist’s holiday snaps from 1910 became a little browser tool called wood.</p>
+<p>Some photographs look as if summer has been snowed on. Trees glow white, grass turns to frost, and the sky goes almost black. That isn’t a filter someone dreamt up for social media – it’s what the world looks like in near-infrared, the light just beyond red that our eyes can’t see.</p>
+
+<h2>A physicist on holiday</h2>
+
+<p>The first infrared landscapes were taken by <a href="https://www.britannica.com/biography/Robert-Williams-Wood" target="_blank" rel="noopener">Robert Williams Wood</a>, professor of experimental physics at Johns Hopkins University. He published them in February 1910 in <cite>The Century Magazine</cite>, then in October that year in the Royal Photographic Society’s <cite>Photographic Journal</cite>, under the lovely title “Photography by invisible rays”. His plates needed very long exposures, so he mostly photographed things that kept still: trees, fields and his own summer house.</p>
+<figure class="plate wide">
+  <img src="https://zecer.zone/images/wood-east-hampton.svg?v=2" width="600" height="383" alt="A house among trees whose leaves glow white, under a dark sky, photographed in infrared">
+  <figcaption>Robert Williams Wood’s summer home at East Hampton, Long Island, “photographed in full sunlight by the invisible infra-red rays” (1909). From “A New Departure in Photography”, <cite>The Century Magazine</cite>, February 1910. The New York Public Library. Public domain.</figcaption>
+</figure>
+
+<p>The white leaves he captured are now called the Wood effect, though the name didn’t appear in print until 1938. The cause isn’t magic, and not chlorophyll either. Chlorophyll is transparent to near-infrared, so the light passes into the leaf and bounces around inside its spongy cells, much as light does in snow, before coming back out. Healthy leaves reflect a lot of it, while dead or ailing ones reflect less. Skies go dark for the opposite reason: the scattering that makes the sky blue barely touches infrared.</p>
+
+<h2>Film, then sensors</h2>
+
+<p>For most of the 20ᵗʰ century infrared was a film thing. Black-and-white infrared film gave those snowy landscapes, and colour infrared film – first made during the Second World War to spot camouflage, since painted nets don’t reflect infrared like real leaves do – shifted everything along by one: infrared came out red, red came out green and green came out blue. That’s where the famous crimson trees come from.</p>
+
+<p>Digital cameras can see infrared too, but they have a filter over the sensor to block it. Remove the filter, put a deep red one on the lens, and you get a strange, warm-tinted picture. Photographers then swap the red and blue channels to get the classic false-colour look: blue sky, pale gold leaves.</p>
+
+<h2>Faking it</h2>
+
+<p>An ordinary photo has no infrared in it, so anything that makes one look infrared is an educated guess. The guess works because the things that reflect infrared most – leaves and grass – are mostly the things that are green. So if you take the green channel and push it into brightness, you’re most of the way there. I learned the method from <a href="https://www.jamesritson.co.uk/" target="_blank" rel="noopener">James Ritson’s Affinity Photo tutorials</a>, and you can swap the channels with his macro for Affinity. I wanted it in a browser, quicker, with no software to install, so I built <a href="https://zecer.zone/wood/" target="_blank" rel="noopener">wood</a>, a free browser tool that imitates the look of infrared photography: the white leaves and near-black skies of the Wood effect, and the gold and red false colours of infrared film and converted digital cameras.</p>
+
+<h2>How the channels are swapped</h2>
+
+<p>Every pixel in a photo is three numbers: red, green and blue. A channel mixer builds each new channel from a recipe of the old ones. Swapping red and blue looks like this, where R, G and B are the original red, green and blue:</p>
+
+<pre>new R = 0⋅R + 0⋅G + 1⋅B
+new G = 0⋅R + 1⋅G + 0⋅B
+new B = 1⋅R + 0⋅G + 0⋅B</pre>
+
+<p>In wood each ingredient can run from −200% to +200%, and the swap buttons simply trade columns in that recipe.</p>
+
+<p>For black-and-white infrared, wood’s preset builds every channel from green alone, then turns the result to monochrome with a little red and blue mixed back in (20% red, 70% green, 10% blue), so leaves turn white. Then it finds pixels where green beats both red and blue, treats them as foliage and lifts them further, and darkens anything where blue wins – that’s the near-black infrared sky. A glow is added by blurring the brightest parts and laying them back over the picture, a bit like the halo infrared film gave around highlights. A touch of grain finishes it off, and because it’s seeded, the same settings always give the same picture.</p>
+
+<h2>What it does</h2>
+
+<ul>
+  <li>Opens JPEG, PNG, WebP and, in Safari, HEIC photos</li>
+  <li>A full channel mixer, with one-tap red–blue, red–green and green–blue swaps</li>
+  <li>Foliage and sky controls, monochrome, glow, tone and grain</li>
+  <li>Presets for black-and-white infrared, gold false colour and red foliage, plus your own saved as files</li>
+  <li>Exports PNG or JPEG at the highest resolution your browser allows – very large photos, especially on iPhone, may be scaled down a little</li>
+</ul>
+
+<p>It runs entirely in your browser, so your photos never leave your device. Like glitch, it works best in Safari, because Safari opens HEIC files directly.</p>
+
+<h2>Suggestions welcome</h2>
+
+<p>It’s free and always will be. If there’s a look you’d like it to do, let me know. The code is on <a href="https://github.com/zecerzone/wood" target="_blank" rel="noopener">GitHub</a>, and the tool itself is at <a href="https://zecer.zone/wood/" target="_blank" rel="noopener">zecer.zone/wood</a>.</p>
+
+<h2>Further reading</h2>
+<ul class="reading">
+  <li>R. W. Wood, <a href="https://hdl.handle.net/2027/inu.32000000491961" target="_blank" rel="noopener">“A new departure in photography”</a>, <cite>The Century Magazine</cite> (February 1910), from p. 565 – the original article, East Hampton house and all.</li>
+  <li>Andy Finney, <a href="https://www.atsf.co.uk/ilight/history-of-infrared-photography.html" target="_blank" rel="noopener">“A brief (and incomplete) history of infrared photography”</a>, <cite>Invisible Light</cite> – a friendly tour from Wood to Minor White and Richard Mosse.</li>
+  <li>NASA Earth Observatory, <a href="https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/" target="_blank" rel="noopener">“Why is that forest red and that cloud blue?”</a> – the physics in plain words: leaves bounce infrared straight back.</li>
+  <li>James Ritson, <a href="https://www.youtube.com/watch?v=CxLi5YYavOI" target="_blank" rel="noopener">“Infrared image processing (Affinity Photo)”</a>, YouTube – the channel-swapping method wood is built on, shown step by step.</li>
+  <li>Aaron Schuman, <a href="https://www.aaronschuman.com/richardmosse.html" target="_blank" rel="noopener">“Sublime proximity: in conversation with Richard Mosse”</a>, <cite>Aperture</cite> 203 (2011) – shooting the Congo on infrared film.</li>
+  <li>Rebecca Horne, <a href="https://www.wired.com/2013/07/mosse-infrared/" target="_blank" rel="noopener">“Candy-colored Congo sees waking dreams verge into nightmares”</a>, <cite>Wired</cite> (2013) – Mosse’s <cite>The Enclave</cite> and Aerochrome’s pink landscapes.</li>
+</ul>
+
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Glitch on purpose</title>
+      <link>https://zecer.zone/notes/glitch-on-purpose/</link>
+      <guid isPermaLink="true">https://zecer.zone/notes/glitch-on-purpose/</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Why I wrote my own free glitch tool, and what it can do.</description>
+      <content:encoded><![CDATA[
+<p class="subtitle">Why I wrote my own tool for breaking images, and why you’re welcome to it.</p>
+<p>Most of my image work happens in Affinity, where over the years I’ve built up a fairly elaborate set of presets. They take me a long way, but not all the way. Some of the effects I wanted were simply out of reach – above all anything that moves, like animated GIFs and looped videos.</p>
+<p>There are websites that will do this for you, for a monthly fee. I didn’t fancy paying for one, so I spent an evening writing my own instead. It’s called <a href="https://zecer.zone/glitch/" target="_blank" rel="noopener">glitch</a>, it runs entirely in your browser, and it’s free for anyone to use. Nothing you load into it is uploaded anywhere.</p>
+<h2>What it does</h2>
+<p>You open a picture or a short video, stack up effects and adjust each one with sliders until it looks broken in exactly the right way. Then you save the result as a PNG or JPEG, or, if you’re after movement, as a looping GIF or MP4. There’s undo and redo, a randomise button for when you’re out of ideas, and presets you can save, export and share.</p>
+<p>The effects on offer are JPEG corruption, block shuffle, slice shift, row smear, pixel sort, wave distortion, RGB split, mosaic, bit crush, duotone, colour panel, grain, scanlines and vignette, plus datamosh for video. Most of them imitate the way a damaged file really fails, rather than painting the damage on top.</p>
+<p>One caveat: it’s built for Safari, because Safari handles the formats it relies on. It opens HEIC photos straight from an iPhone and saves video as MP4. Most of the tool should run in other browsers too, but there HEIC files won’t open and videos may come out as WebM instead.</p>
+<h2>Suggestions welcome</h2>
+<p>It does what I need, but I’m sure it could do more. If you have an idea for an effect, find a bug or just make something you like with it, I’d be glad to hear about it – my details are in the <a href="https://zecer.zone/colophon/">colophon</a>. The code is on <a href="https://github.com/zecerzone/glitch" target="_blank" rel="noopener">GitHub</a> if you want to look under the bonnet.</p>
+<h2>Further reading</h2>
+<ul class="reading">
+  <li>Rosa Menkman, <a href="https://beyondresolution.info/Glitch-Studies-Manifesto" target="_blank" rel="noopener">“Glitch studies manifesto”</a> (2010) – the short founding statement of the field.</li>
+  <li>Rosa Menkman, <a href="https://networkcultures.org/_uploads/NN%234_RosaMenkman.pdf" target="_blank" rel="noopener"><cite>The Glitch Moment(um)</cite></a> (Institute of Network Cultures, 2011) – the indispensable short book.</li>
+  <li>Hugh S. Manon and Daniel Temkin, <a href="https://worldpicturejournal.com/article/notes-on-glitch/" target="_blank" rel="noopener">“Notes on glitch”</a>, <cite>World Picture</cite> 6 (2011) – a sharp essay on software that “fails to fail”.</li>
+  <li>Iman Moradi, <a href="https://web.archive.org/web/20110718163129/http://www.oculasm.org/glitch/download/Glitch_dissertation_print_with_pics.pdf" target="_blank" rel="noopener"><cite>Glitch Aesthetics</cite></a> (University of Huddersfield, 2004) – the pure glitch versus the deliberate glitch-alike.</li>
+  <li>Iman Moradi, Ant Scott, Joe Gilmore and Christopher Murphy, <a href="https://archive.org/details/bwb_S0-EIU-353" target="_blank" rel="noopener"><cite>Glitch: Designing Imperfection</cite></a> (Mark Batty, 2009) – the first big printed survey of the scene.</li>
+  <li>Nick Briz and others (eds), <a href="https://web.archive.org/web/20120716034355/http://gli.tc/h/READERROR/GLITCH_READERROR_20111-v3BWs.pdf" target="_blank" rel="noopener"><cite>GLI.TC/H Reader[ror] 20111</cite></a> (Unsorted Books, 2011) – the Chicago festival scene writing about itself.</li>
+  <li>Michael Betancourt, <a href="https://www.routledge.com/Glitch-Art-in-Theory-and-Practice-Critical-Failures-and-Post-Digital-Aesthetics/Betancourt/p/book/9780367884246" target="_blank" rel="noopener"><cite>Glitch Art in Theory and Practice</cite></a> (Routledge, 2017) – the academic monograph.</li>
+  <li>Carolyn L. Kane, <a href="https://webfiles.ucpress.edu/oa/9780520974494_WEB.pdf" target="_blank" rel="noopener"><cite>High-Tech Trash</cite></a> (University of California Press, 2019) – the long history, back to Nam June Paik’s <cite>Magnet TV</cite> (1965).</li>
+</ul>
+
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Why a griffin</title>
+      <link>https://zecer.zone/notes/why-a-griffin/</link>
+      <guid isPermaLink="true">https://zecer.zone/notes/why-a-griffin/</guid>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Half lion, half eagle, and for five centuries the printer’s beast – why a griffin is the emblem of zecer.zone.</description>
+      <content:encoded><![CDATA[
+<p class="subtitle">Half lion, half eagle, and for five centuries the printer’s beast.</p>
+<p>The griffin at the top of this page was traced, in Affinity, from figure 111 of the entry “Armoiries” in the first volume of Eugène Viollet-le-Duc’s <cite>Dictionnaire raisonné de l’architecture française</cite> (1854). It stands the way heralds like their griffins best – <em>segreant</em>, as they call it: up on its hind legs, wings raised, claws out.</p>
+<figure class="plate">
+  <img src="https://zecer.zone/images/griffin-vld-111.svg" width="220" height="266" alt="Viollet-le-Duc’s engraving of a griffin rampant on a shield, figure 111">
+  <figcaption>Figure 111 from “Armoiries”, in Eugène Viollet-le-Duc’s <cite>Dictionnaire raisonné de l’architecture française</cite>, tome 1 (1854). Public domain.</figcaption>
+</figure>
+<h2>A beast of good family</h2>
+<p>The griffin is the most popular of heraldry’s fabulous creatures, and no wonder: it takes the king of beasts and the king of birds and makes one animal of them. Herodotus heard of griffins guarding gold at the edge of the known world; medieval heralds made the creature a badge of vigilance and courage.</p>
+<h2>The printer’s beast</h2>
+<p>In 1528 Sebastian Gryphius, a printer’s son from Reutlingen who had settled in Lyon, took a griffin as his mark – a pun on his own name – perched on a stone block and chained to a winged globe, under Cicero’s motto <em>Virtute duce, comite fortuna</em>. In the German-speaking lands the griffin became the beast of the whole trade. By 1640 the printers of Leipzig were calling it their arms, and in 1654 those of Jena took a full coat of arms with a griffin holding two ink balls, the leather pads once used to ink the type. The later printers’ arms split the honours: an eagle with a composing stick for the compositors, a griffin with ink balls for the pressmen. The story that the Emperor Frederick III granted these arms around 1470 is a seventeenth-century invention, but the griffin stuck, and travelled with German-trained printers into Bohemia and Poland – which is why so many print shops there have carried one on their signs.</p>
+<figure class="plate wide">
+  <img src="https://zecer.zone/images/massiquot-lyon.svg" width="600" height="338" alt="A cast-iron guillotine paper cutter by Massiquot of Paris, with two scaly fish-tailed griffins coiled above the blade">
+  <figcaption>Two fish-tailed griffins guarding the blade of a Massiquot guillotine cutter (Paris, nineteenth century), at the Musée de l’Imprimerie et de la Communication graphique, Lyon. Photo: Przemek.</figcaption>
+</figure>
+<h2>And a Pomeranian</h2>
+<p>The griffin is also the emblem of Pomerania, where I come from. The dukes who ruled it from the twelfth century were known simply as the Griffins, after their badge; the line died with Bogusław XIV in 1637, but the beast outlived them. Today a red griffin on silver is the arms of West Pomerania, and a black one on gold the arms of the Pomeranian region around Gdańsk.</p>
+<figure class="plate">
+  <img src="https://zecer.zone/images/pomerania-arms-blaeu.svg" width="220" height="291" alt="Hand-coloured arms of the dukes of Pomerania, with griffins in several fields, held by two wild men">
+  <figcaption>Arms of the dukes of Pomerania, from Pomeraniae Ducatus Tabula after Eilhard Lubinus, in Willem and Joan Blaeu’s <cite>Atlas Maior</cite> (Amsterdam, 1662). Public domain.</figcaption>
+</figure>
+<p>So the griffin here does three jobs at once: it’s a printer, a Pomeranian and – being half one thing and half another – a fair likeness of someone who works with both type and images.</p>
+
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

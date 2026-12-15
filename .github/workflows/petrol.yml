@@ -1,0 +1,43 @@
+name: Petrol prices
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: petrol-prices
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Keep the current prices
+        run: cp tools/petrol/fuel.json /tmp/old.json
+
+      - name: Fetch prices from Fuel Finder
+        env:
+          FUEL_FINDER_CLIENT_ID: ${{ secrets.FUEL_FINDER_CLIENT_ID }}
+          FUEL_FINDER_CLIENT_SECRET: ${{ secrets.FUEL_FINDER_CLIENT_SECRET }}
+        run: python3 .github/scripts/fetch_fuel.py --stations tools/petrol/stations.json --out tools/petrol/fuel.json
+
+      - name: Commit only if a price changed
+        run: |
+          strip() { python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); d.pop("updated",None); print(json.dumps(d,sort_keys=True))' "$1"; }
+          if [ "$(strip /tmp/old.json)" = "$(strip tools/petrol/fuel.json)" ]; then
+            echo "No price changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/petrol/fuel.json
+          git commit -m "Update petrol prices"
+          git pull --rebase
+          git push

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glitch on purpose – zecer.zone</title>
+  <meta name="description" content="Why I wrote my own free glitch tool, and what it can do.">
+  <meta name="author" content="Przemek Sakrajda">
+  <link rel="canonical" href="https://zecer.zone/notes/glitch-on-purpose/">
+  <meta property="og:site_name" content="zecer.zone">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Glitch on purpose – zecer.zone">
+  <meta property="og:description" content="Why I wrote my own free glitch tool, and what it can do.">
+  <meta property="og:url" content="https://zecer.zone/notes/glitch-on-purpose/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-11-21">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon/favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png?v=2">
+  <link rel="alternate" type="application/rss+xml" title="zecer.zone" href="/feed.xml">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("zecer-mode");
+        if (mode === "dark" || mode === "light") document.documentElement.setAttribute("data-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=20261210b">
+  <link rel="stylesheet" href="/notes/glitch-on-purpose/glitch-fx.css">
+  <script src="/js/mode.js" defer></script>
+  <script src="/notes/glitch-on-purpose/glitch-fx.js" defer></script>
+</head>
+<body id="start" class="glitch-note">
+  <div class="column">
+    <header class="masthead">
+      <a href="/"><span class="logo" role="img" aria-label="zecer.zone"></span></a>
+      <nav aria-label="Sections">
+        <a href="/notes/">notes</a>
+        <a href="/typos/">typos</a>
+        <a href="/tools/">tools</a>
+        <a href="/colophon/">colophon</a>
+        <button type="button" class="mode-switch" aria-label="Dark mode"><span class="ms-dark" aria-hidden="true">☾</span><span class="ms-light" aria-hidden="true">☼</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <p class="kicker">21 november 2026</p>
+      <h1>Glitch on purpose</h1>
+      <p class="subtitle">Why I wrote my own tool for breaking images, and why you’re welcome to it.</p>
+      <p>Most of my image work happens in Affinity, where over the years I’ve built up a fairly elaborate set of presets. They take me a long way, but not all the way. Some of the effects I wanted were simply out of reach – above all anything that moves, like animated GIFs and looped videos.</p>
+      <p>There are websites that will do this for you, for a monthly fee. I didn’t fancy paying for one, so I spent an evening writing my own instead. It’s called <a href="/glitch/" target="_blank" rel="noopener">glitch</a>, it runs entirely in your browser, and it’s free for anyone to use. Nothing you load into it is uploaded anywhere.</p>
+      <h2>What it does</h2>
+      <p>You open a picture or a short video, stack up effects and adjust each one with sliders until it looks broken in exactly the right way. Then you save the result as a PNG or JPEG, or, if you’re after movement, as a looping GIF or MP4. There’s undo and redo, a randomise button for when you’re out of ideas, and presets you can save, export and share.</p>
+      <p>The effects on offer are JPEG corruption, block shuffle, slice shift, row smear, pixel sort, wave distortion, RGB split, mosaic, bit crush, duotone, colour panel, grain, scanlines and vignette, plus datamosh for video. Most of them imitate the way a damaged file really fails, rather than painting the damage on top.</p>
+      <p>One caveat: it’s built for Safari, because Safari handles the formats it relies on. It opens HEIC photos straight from an iPhone and saves video as MP4. Most of the tool should run in other browsers too, but there HEIC files won’t open and videos may come out as WebM instead.</p>
+      <h2>Suggestions welcome</h2>
+      <p>It does what I need, but I’m sure it could do more. If you have an idea for an effect, find a bug or just make something you like with it, I’d be glad to hear about it – my details are in the <a href="/colophon/">colophon</a>. The code is on <a href="https://github.com/zecerzone/glitch" target="_blank" rel="noopener">GitHub</a> if you want to look under the bonnet.</p>
+      <h2>Further reading</h2>
+      <ul class="reading">
+        <li>Rosa Menkman, <a href="https://beyondresolution.info/Glitch-Studies-Manifesto" target="_blank" rel="noopener">“Glitch studies manifesto”</a> (2010) – the short founding statement of the field.</li>
+        <li>Rosa Menkman, <a href="https://networkcultures.org/_uploads/NN%234_RosaMenkman.pdf" target="_blank" rel="noopener"><cite>The Glitch Moment(um)</cite></a> (Institute of Network Cultures, 2011) – the indispensable short book.</li>
+        <li>Hugh S. Manon and Daniel Temkin, <a href="https://worldpicturejournal.com/article/notes-on-glitch/" target="_blank" rel="noopener">“Notes on glitch”</a>, <cite>World Picture</cite> 6 (2011) – a sharp essay on software that “fails to fail”.</li>
+        <li>Iman Moradi, <a href="https://web.archive.org/web/20110718163129/http://www.oculasm.org/glitch/download/Glitch_dissertation_print_with_pics.pdf" target="_blank" rel="noopener"><cite>Glitch Aesthetics</cite></a> (University of Huddersfield, 2004) – the pure glitch versus the deliberate glitch-alike.</li>
+        <li>Iman Moradi, Ant Scott, Joe Gilmore and Christopher Murphy, <a href="https://archive.org/details/bwb_S0-EIU-353" target="_blank" rel="noopener"><cite>Glitch: Designing Imperfection</cite></a> (Mark Batty, 2009) – the first big printed survey of the scene.</li>
+        <li>Nick Briz and others (eds), <a href="https://web.archive.org/web/20120716034355/http://gli.tc/h/READERROR/GLITCH_READERROR_20111-v3BWs.pdf" target="_blank" rel="noopener"><cite>GLI.TC/H Reader[ror] 20111</cite></a> (Unsorted Books, 2011) – the Chicago festival scene writing about itself.</li>
+        <li>Michael Betancourt, <a href="https://www.routledge.com/Glitch-Art-in-Theory-and-Practice-Critical-Failures-and-Post-Digital-Aesthetics/Betancourt/p/book/9780367884246" target="_blank" rel="noopener"><cite>Glitch Art in Theory and Practice</cite></a> (Routledge, 2017) – the academic monograph.</li>
+        <li>Carolyn L. Kane, <a href="https://webfiles.ucpress.edu/oa/9780520974494_WEB.pdf" target="_blank" rel="noopener"><cite>High-Tech Trash</cite></a> (University of California Press, 2019) – the long history, back to Nam June Paik’s <cite>Magnet TV</cite> (1965).</li>
+      </ul>
+      <p class="fin"><a href="#start" aria-label="To the start" title="To the start"><span class="fleuron" aria-hidden="true"></span></a></p>
+    </main>
+
+    <footer>
+      <a class="mark feed" href="/feed.xml" type="application/rss+xml">RSS feed</a>
+      <a class="mark" href="/">zecer.zone</a>
+    </footer>
+  </div>
+</body>
+</html>
