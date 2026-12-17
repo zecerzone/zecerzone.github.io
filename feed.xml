@@ -8,24 +8,6 @@
     <lastBuildDate>Tue, 15 Dec 2026 22:59:33 +0000</lastBuildDate>
     <atom:link href="https://zecer.zone/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Petrol prices</title>
-      <link>https://zecer.zone/notes/petrol-prices/</link>
-      <guid isPermaLink="true">https://zecer.zone/notes/petrol-prices/</guid>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A small page that shows what petrol costs at eight forecourts around St Albans, cheapest first.</description>
-      <content:encoded><![CDATA[
-<p class="subtitle"><a href="https://zecer.zone/tools/petrol/">A small page</a> that shows what petrol costs at eight forecourts around St Albans, cheapest first.</p>
-<p>I built it mostly to learn something new: how to get a static site to fetch fresh data by itself, without a server. It was also a good excuse to make a tool I’d actually use. UK petrol stations now have to report every price change to the government’s Fuel Finder service, and anyone can ask it for the figures. So the data was there, waiting.</p>
-<h2>How it works</h2>
-<p>The figures come from Fuel Finder, run by the Department for Energy Security and Net Zero, which publishes every forecourt’s prices through an open API at <a href="https://www.fuel-finder.service.gov.uk/" target="_blank" rel="noopener">fuel-finder.service.gov.uk</a>. You register for a client ID and secret, swap them for a short-lived access token (a standard OAuth client-credentials request), then page through the national list of stations and their latest prices. There’s no way to ask for just your street, so the script pulls the lot in batches, a few at a time with retries for timeouts, and keeps the eight it cares about.</p>
-<p>zecer.zone is a static site on GitHub Pages: plain HTML, CSS and a bit of JavaScript, no server, no database. A static page can’t hold the API keys, since anyone could read them in the source, so the fetching happens elsewhere. A GitHub Actions workflow runs at 7 and 37 minutes past every hour. It runs a small Python script with the keys from GitHub’s encrypted secrets, gets the prices and writes them to <code>fuel.json</code> in the repository. If anything has changed, it commits the file and Pages republishes the site. If nothing has, it leaves the history alone. If Fuel Finder is down or returns rubbish, the script gives up without touching the file, so the last good prices stay up rather than an error.</p>
-<p>The page itself just loads <code>fuel.json</code>. You get E10 and E5 for each station, cheapest in each column picked out, sortable by either, plus when each price last changed and links to Apple Maps and Google Maps for directions. It’s built for a phone, because that’s where you’ll be looking at it, probably in a lay-by.</p>
-<p>It only covers St Albans because that’s where I drive. The code is on <a href="https://github.com/zecerzone/zecerzone.github.io" target="_blank" rel="noopener">GitHub</a> if you’d like to point it at your own corner of the country.</p>
-<p>Prices come from the Fuel Finder service and are used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>.</p>
-
-]]></content:encoded>
-    </item>
-    <item>
       <title>Off duty</title>
       <link>https://zecer.zone/notes/off-duty/</link>
       <guid isPermaLink="true">https://zecer.zone/notes/off-duty/</guid>
