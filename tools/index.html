@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tools – zecer.zone</title>
-  <meta name="description" content="Free browser tools by Przemek Sakrajda: glitch for glitch effects on photos and videos, and wood for faux infrared photos.">
+  <meta name="description" content="Free tools by Przemek Sakrajda: glitch and wood for photos and videos in the browser, plus three small Mac apps – MOV to MP4, Photo Cleaner and X Downloader.">
   <meta name="author" content="Przemek Sakrajda">
   <link rel="canonical" href="https://zecer.zone/tools/">
   <meta property="og:site_name" content="zecer.zone">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tools – zecer.zone">
-  <meta property="og:description" content="Free browser tools by Przemek Sakrajda: glitch for glitch effects on photos and videos, and wood for faux infrared photos.">
+  <meta property="og:description" content="Free tools by Przemek Sakrajda: glitch and wood for photos and videos in the browser, plus three small Mac apps – MOV to MP4, Photo Cleaner and X Downloader.">
   <meta property="og:url" content="https://zecer.zone/tools/">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary">
@@ -45,7 +45,7 @@
 
     <main>
       <h1>Tools</h1>
-      <p class="subtitle">Small things I’ve built for myself and left out for anyone to use. They’re free, there’s no sign-up, and your files never leave your browser.</p>
+      <p class="subtitle">Small things I’ve built for myself and left out for anyone to use. They’re free, there’s no sign-up, and they all run on your own device.</p>
       <ul class="tools">
         <li>
           <img src="/images/tools/glitch.svg" alt="" width="48" height="48">
@@ -65,6 +65,35 @@
         </li>
       </ul>
       <p class="note">glitch and wood work best in Safari, which handles the HEIC photos they open.</p>
+      <h2>For macOS</h2>
+      <p>Three small apps I use to prepare photos and videos before posting them.</p>
+      <ul class="tools">
+        <li>
+          <img src="/images/tools/mov-to-mp4.png" alt="" width="48" height="48">
+          <div>
+            <h2><a class="no-arrow" href="https://github.com/zecerzone/zecer-mac-tools/raw/main/downloads/MOV-to-MP4.zip">MOV to MP4</a></h2>
+            <p>Converts iPhone MOV videos to MP4 (H.264 + AAC). Each MP4 is saved next to its original, with location and device details removed, and the originals are never touched.</p>
+            <p class="tool-links"><a class="no-arrow" href="https://github.com/zecerzone/zecer-mac-tools/raw/main/downloads/MOV-to-MP4.zip">Download for Mac ↓</a> · <a href="https://github.com/zecerzone/zecer-mac-tools/tree/main/mov-to-mp4" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/tools/photo-cleaner.png" alt="" width="48" height="48">
+          <div>
+            <h2><a class="no-arrow" href="https://github.com/zecerzone/zecer-mac-tools/raw/main/downloads/Photo-Cleaner.zip">Photo Cleaner</a></h2>
+            <p>Saves copies of photos and videos with the hidden metadata stripped out – location, camera details and dates – to a <code>Clean</code> folder in Downloads. Originals are never touched.</p>
+            <p class="tool-links"><a class="no-arrow" href="https://github.com/zecerzone/zecer-mac-tools/raw/main/downloads/Photo-Cleaner.zip">Download for Mac ↓</a> · <a href="https://github.com/zecerzone/zecer-mac-tools/tree/main/photo-cleaner" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
+          </div>
+        </li>
+        <li>
+          <img src="/images/tools/x-downloader.png" alt="" width="48" height="48">
+          <div>
+            <h2><a class="no-arrow" href="https://github.com/zecerzone/zecer-mac-tools/raw/main/downloads/X-Downloader.zip">X Downloader</a></h2>
+            <p>Saves the videos or GIFs from an X post into <code>Downloads/X</code>. Copy the post’s link first and it is already filled in when the app opens.</p>
+            <p class="tool-links"><a class="no-arrow" href="https://github.com/zecerzone/zecer-mac-tools/raw/main/downloads/X-Downloader.zip">Download for Mac ↓</a> · <a href="https://github.com/zecerzone/zecer-mac-tools/tree/main/x-downloader" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
+          </div>
+        </li>
+      </ul>
+      <p class="note">The Mac apps aren’t signed with an Apple developer certificate, so macOS blocks them the first time. Open the app once, then go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>. Photo Cleaner needs ExifTool and ffmpeg, and X Downloader needs yt-dlp and ffmpeg, all installed with <a href="https://brew.sh/" target="_blank" rel="noopener">Homebrew</a> (<code>brew install exiftool ffmpeg yt-dlp</code>). MOV to MP4 works without them. All three, with their source code, are in <a href="https://github.com/zecerzone/zecer-mac-tools" target="_blank" rel="noopener">Zecer Mac tools on GitHub ↗</a>.</p>
       <p class="fin"><a href="#start" aria-label="To the start" title="To the start"><span class="fleuron" aria-hidden="true"></span></a></p>
     </main>
 
